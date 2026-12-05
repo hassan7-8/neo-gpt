@@ -161,7 +161,7 @@ const Composer: FC = () => {
   const { nano, photos, persona } = useNanoImage();
   const personaLabel = PERSONAS.find((p) => p.id === persona)?.label;
   return (
-    <ComposerPrimitive.Root className="bg-paper ring-ink/5 focus-within:ring-mint flex w-full flex-wrap items-end rounded-2xl px-2.5 shadow-sm ring-1 transition focus-within:ring-2">
+    <ComposerPrimitive.Root className="composer-glass bg-paper/90 ring-ink/5 focus-within:ring-mint flex w-full flex-wrap items-end rounded-2xl px-2.5 shadow-sm ring-1 backdrop-blur transition focus-within:ring-2">
       <PhotoStrip />
       {nano && photos.length === 0 && <StyleChips />}
       <ComposerPrimitive.Input

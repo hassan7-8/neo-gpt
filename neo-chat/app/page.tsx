@@ -7,6 +7,8 @@ import { Hero3DLoader } from "@/components/Hero3DLoader";
 import { TiltCard } from "@/components/TiltCard";
 import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
+import { Marquee } from "@/components/Marquee";
+import { DemoChat } from "@/components/DemoChat";
 import { getUser } from "@/lib/supabase/get-user";
 
 const FEATURES = [
@@ -97,7 +99,13 @@ export default async function Home() {
               </Link>
             </div>
           </section>
+          <div className="pb-16">
+            <TiltCard className="mx-auto max-w-xl rounded-3xl">
+              <DemoChat />
+            </TiltCard>
+          </div>
         </div>
+        <Marquee />
         <div className="gold-hairline" />
       </div>
 

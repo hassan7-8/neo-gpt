@@ -279,3 +279,67 @@ a.bg-mint {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- Luxury finish ---- */
+html { scroll-behavior: smooth; }
+::selection { background: oklch(0.82 0.12 88 / 0.45); }
+
+/* fine film grain over everything: gives flat colour a rich, printed feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* glass panel for dark areas */
+.glass-dark {
+  background: linear-gradient(145deg, oklch(0.24 0.012 80 / 0.7), oklch(0.15 0.01 75 / 0.55));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px -30px oklch(0 0 0 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.07);
+}
+
+/* typing caret */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* endless strip */
+.marquee-track { animation: marquee-move 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-move { to { transform: translateX(-50%); } }
+
+/* shine that sweeps across the main gold buttons */
+a.bg-mint, button.bg-mint { position: relative; overflow: hidden; }
+a.bg-mint::after, button.bg-mint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.5), transparent);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  a.bg-mint:hover::after, button.bg-mint:hover::after { transform: translateX(120%) skewX(-20deg); transition: transform 0.8s ease; }
+}
+
+/* the message box glows softly when you type */
+.composer-glass:focus-within { box-shadow: 0 0 0 1px oklch(0.82 0.12 88 / 0.5), 0 12px 40px -12px oklch(0.78 0.12 85 / 0.55); }
+
+/* slimmer, calmer scrollbars */
+* { scrollbar-width: thin; scrollbar-color: oklch(0.6 0.05 80 / 0.4) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .caret { animation: none; }
+  html { scroll-behavior: auto; }
+}
