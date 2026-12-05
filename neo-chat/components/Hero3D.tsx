@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
  * - Draws one still frame (no motion) for people who prefer reduced motion.
  * - If WebGL is not available it silently renders nothing; the page still looks fine.
  */
-export default function Hero3D() {
+export default function Hero3D({ interactive = false }: { interactive?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -100,6 +100,16 @@ export default function Hero3D() {
         ro.observe(el);
 
         const target = { x: 0, y: 0 };
+        let kick = 0;
+        let hover = false;
+        const onDown = () => { kick = 9; };
+        const onEnter = () => { hover = true; };
+        const onLeave = () => { hover = false; };
+        if (interactive) {
+          el.addEventListener("pointerdown", onDown);
+          el.addEventListener("pointerenter", onEnter);
+          el.addEventListener("pointerleave", onLeave);
+        }
         const onMove = (e: PointerEvent) => {
           target.x = (e.clientX / window.innerWidth - 0.5) * 2;
           target.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -119,7 +129,10 @@ export default function Hero3D() {
           raf = requestAnimationFrame(frame);
           if (!visible || document.hidden) return;
           const t = clock.getElapsedTime();
-          crystal.rotation.set(t * 0.18, t * 0.25, 0);
+          kick *= 0.94;
+          crystal.rotation.set(t * 0.18 + kick * 0.15, t * 0.25 + kick * 0.2, 0);
+          const sc = hover ? 1.12 : 1;
+          group.scale.setScalar(group.scale.x + (sc - group.scale.x) * 0.08);
           wire.rotation.copy(crystal.rotation);
           ringA.rotation.z = t * 0.2;
           ringB.rotation.z = -t * 0.14;
@@ -137,6 +150,9 @@ export default function Hero3D() {
           ro.disconnect();
           io.disconnect();
           window.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerdown", onDown);
+          el.removeEventListener("pointerenter", onEnter);
+          el.removeEventListener("pointerleave", onLeave);
           scene.traverse((o) => {
             const m = o as import("three").Mesh;
             m.geometry?.dispose?.();
@@ -156,7 +172,13 @@ export default function Hero3D() {
       cancelled = true;
       cleanup();
     };
-  }, []);
+  }, [interactive]);
 
-  return <div ref={host} aria-hidden className="pointer-events-none absolute inset-0" />;
+  return (
+    <div
+      ref={host}
+      aria-hidden
+      className={`absolute inset-0 ${interactive ? "cursor-grab touch-manipulation active:cursor-grabbing" : "pointer-events-none"}`}
+    />
+  );
 }

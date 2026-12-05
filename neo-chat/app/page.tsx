@@ -5,6 +5,8 @@ import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero3DLoader } from "@/components/Hero3DLoader";
 import { TiltCard } from "@/components/TiltCard";
+import { Reveal } from "@/components/Reveal";
+import { Spotlight } from "@/components/Spotlight";
 import { getUser } from "@/lib/supabase/get-user";
 
 const FEATURES = [
@@ -53,6 +55,7 @@ export default async function Home() {
     <div className="bg-cream text-ink min-h-screen">
       {/* Dark, luxurious hero */}
       <div className="bg-ink text-cream relative overflow-hidden">
+        <Spotlight />
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="anim-orb bg-mint/20 absolute -left-24 -top-24 size-96 rounded-full blur-3xl" />
           <div className="anim-drift absolute -right-20 bottom-0 size-80 rounded-full bg-[oklch(0.7_0.12_75/0.18)] blur-3xl" />
@@ -74,7 +77,7 @@ export default async function Home() {
           <section className="pb-16 text-center sm:pb-24">
             <div className="relative mx-auto mb-2 h-64 w-full max-w-md sm:h-80">
               <div aria-hidden className="hero-glow absolute inset-6 rounded-full" />
-              <Hero3DLoader />
+              <Hero3DLoader interactive />
             </div>
             <p className="anim-slideup text-mint mb-6 text-xs font-semibold uppercase tracking-[0.3em]">
               By Cheap Mind organization
@@ -101,7 +104,7 @@ export default async function Home() {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <main>
-          <section aria-labelledby="features" className="py-16">
+          <Reveal><section aria-labelledby="features" className="py-16">
             <p className="text-gold-deep mb-3 text-center text-xs font-semibold uppercase tracking-[0.25em]">Features</p>
             <h2 id="features" className="font-display text-center text-4xl font-semibold">What you can do</h2>
             <div className="mt-10 grid gap-5 sm:grid-cols-3">
@@ -113,9 +116,9 @@ export default async function Home() {
                 </TiltCard>
               ))}
             </div>
-          </section>
+          </section></Reveal>
 
-          <section aria-labelledby="how" className="py-10">
+          <Reveal delay={80}><section aria-labelledby="how" className="py-10">
             <p className="text-gold-deep mb-3 text-center text-xs font-semibold uppercase tracking-[0.25em]">Process</p>
             <h2 id="how" className="font-display text-center text-4xl font-semibold">How it works</h2>
             <ol className="mt-10 grid gap-5 sm:grid-cols-3">
@@ -127,9 +130,9 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-          </section>
+          </section></Reveal>
 
-          <section aria-labelledby="faq" className="mx-auto max-w-2xl py-14">
+          <Reveal delay={80}><section aria-labelledby="faq" className="mx-auto max-w-2xl py-14">
             <h2 id="faq" className="font-display text-center text-4xl font-semibold">Questions</h2>
             <div className="mt-8 space-y-3">
               {FAQ.map(([q, a]) => (
@@ -139,7 +142,7 @@ export default async function Home() {
                 </details>
               ))}
             </div>
-          </section>
+          </section></Reveal>
         </main>
 
         {/* Adsterra native banner: the ad appears where this container sits */}
