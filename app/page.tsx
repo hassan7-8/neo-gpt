@@ -136,6 +136,12 @@ export default async function Home() {
           </section>
         </main>
 
+        {/* Adsterra native banner: the ad appears where this container sits */}
+        <div className="mx-auto my-8 w-full max-w-3xl px-5">
+          <div id="container-d40fa86215cac0f11810440e7cf5bdc1" />
+        </div>
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script async fetchPriority="high" data-cfasync="false" src="https://bauval.org/21/d40fa86215cac0f11810440e7cf5bdc1" />
         <SiteFooter />
       </div>
     </div>
