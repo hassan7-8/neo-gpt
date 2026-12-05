@@ -1,150 +1,124 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { look } from "@/lib/weather";
 import { useWeather } from "./useWeather";
+import { look } from "@/lib/weather";
 
-type Scenario = { id: string; tab: string; prompt: string; reply: string[]; rtl?: boolean };
+type Example = { prompt: string; reply: string[] };
 
-const BASE: Scenario[] = [
-  {
-    id: "captions",
-    tab: "✍️ Writing",
-    prompt: "Write 3 Instagram captions for a sunset photo",
-    reply: ["1. Golden hour, no filter needed. ✨", "2. Chasing light, collecting calm.", "3. The sky said goodnight beautifully."],
-  },
-  {
-    id: "urdu",
-    tab: "🌐 اردو",
-    prompt: "Translate to Urdu: Good morning, how are you?",
-    reply: ["صبح بخیر، آپ کیسے ہیں؟", "Roman Urdu: Subah bakhair, aap kaise hain?"],
-    rtl: true,
-  },
-  {
-    id: "study",
-    tab: "📚 Study",
-    prompt: "Make a 3-day plan to revise maths",
-    reply: ["Day 1: Algebra basics, then 10 practice questions.", "Day 2: Geometry, draw each theorem once.", "Day 3: Past paper, then fix your 3 weak spots."],
-  },
-  {
-    id: "code",
-    tab: "💻 Code",
-    prompt: "Python: reverse a string",
-    reply: ["text = \"hello\"", "print(text[::-1])   # olleh", "The [::-1] slice walks the string backwards."],
-  },
+// Used only while the AI example is loading, or if the AI is unavailable.
+const LOCAL: Example[] = [
+  { prompt: "Write 3 Instagram captions for a sunset photo", reply: ["1. Golden hour, no filter needed.", "2. Chasing light, collecting calm.", "3. The sky said goodnight beautifully."] },
+  { prompt: "Translate to Urdu: Good morning, how are you?", reply: ["صبح بخیر، آپ کیسے ہیں؟", "Roman Urdu: Subah bakhair, aap kaise hain?"] },
+  { prompt: "Make a 3-day plan to revise maths", reply: ["Day 1: Algebra basics, then 10 practice questions.", "Day 2: Geometry, draw each theorem once.", "Day 3: Past paper, then fix your 3 weak spots."] },
+  { prompt: "Python: reverse a string", reply: ["text = \"hello\"", "print(text[::-1])   # olleh", "The [::-1] slice walks the string backwards."] },
+  { prompt: "What can I cook with eggs and rice?", reply: ["Egg fried rice: scramble eggs, add cold rice and soy sauce.", "Ready in 10 minutes, with one pan to wash."] },
 ];
 
-/** A looping example conversation. It is only a demo, but the weather one uses your real local weather. */
+const BUCKET_MS = 20_000;
+
+function band(t: number) {
+  return t < 8 ? "cold" : t < 18 ? "cool" : t < 26 ? "mild" : t < 33 ? "warm" : "hot";
+}
+
+/** A looping example conversation. Each one is written fresh by the AI. */
 export function DemoChat() {
   const w = useWeather();
-  const weather: Scenario = w
-    ? (() => {
-        const l = look(w.code, w.isDay);
-        return {
-          id: "weather",
-          tab: "🌦️ Weather",
-          prompt: "Do I need an umbrella today?",
-          reply: [`Right now in ${w.city}: ${w.temp}°C, ${l.label.toLowerCase()} ${l.emoji}`, l.advice],
-        };
-      })()
-    : {
-        id: "weather",
-        tab: "🌦️ Weather",
-        prompt: "Do I need an umbrella today?",
-        reply: ["Rain today? Tell me your city and I'll tell you what to wear.", "(On the live site this uses your real local weather.)"],
-      };
-  const scenarios = [BASE[0], weather, BASE[1], BASE[2], BASE[3]];
-
-  const [index, setIndex] = useState(0);
+  const [prompt, setPrompt] = useState(LOCAL[0].prompt);
   const [typed, setTyped] = useState("");
-  const [lines, setLines] = useState(0);
-  const pinned = useRef(false);
-  const scenariosRef = useRef(scenarios);
-  scenariosRef.current = scenarios;
-  const indexRef = useRef(0);
-
-  const pick = (i: number) => {
-    pinned.current = true; // the visitor chose one: stop rotating
-    indexRef.current = i;
-    setIndex(i);
-  };
+  const [lines, setLines] = useState<string[]>([]);
+  const [reply, setReply] = useState<string[]>(LOCAL[0].reply);
+  const weatherRef = useRef(w);
+  weatherRef.current = w;
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let dead = false;
+    const seen = new Set<string>();
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const localPick = (): Example => {
+      const fresh = LOCAL.filter((e) => !seen.has(e.prompt));
+      const pool = fresh.length ? fresh : LOCAL;
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+
+    async function fromAI(): Promise<Example | null> {
+      const wx = weatherRef.current;
+      for (let attempt = 0; attempt < 3 && !dead; attempt++) {
+        const p = new URLSearchParams({
+          b: String(Math.floor(Date.now() / BUCKET_MS)),
+          s: String(Math.floor(Math.random() * 4)),
+        });
+        if (wx) {
+          p.set("k", look(wx.code, wx.isDay).kind);
+          p.set("t", band(wx.temp));
+          if (!wx.isDay) p.set("n", "1");
+        }
+        try {
+          const r = await fetch(`/api/demo?${p}`);
+          if (!r.ok) return null; // AI unavailable: use the built-in examples
+          const j = (await r.json()) as Example;
+          if (j?.prompt && Array.isArray(j.reply) && !seen.has(j.prompt)) return j;
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    }
+
     (async () => {
-      let shownKey = "";
+      let next: Example | null = localPick();
+      let pending: Promise<Example | null> = fromAI(); // the first AI example loads while a built-in one plays
       while (!dead) {
-        const list = scenariosRef.current;
-        const i = indexRef.current % list.length;
-        const s = list[i];
-        const key = `${s.id}|${s.reply.join("")}`;
-        if (reduce) {
-          setTyped(s.prompt);
-          setLines(s.reply.length);
-          await wait(1000);
-          continue;
-        }
-        shownKey = key;
+        const ex: Example = next ?? localPick();
+        seen.add(ex.prompt);
+        if (seen.size > 30) seen.clear();
+        setPrompt(ex.prompt);
+        setReply(ex.reply);
+        setLines([]);
         setTyped("");
-        setLines(0);
-        await wait(500);
-        for (let n = 1; n <= s.prompt.length && !dead; n++) {
-          setTyped(s.prompt.slice(0, n));
-          await wait(32);
-          if (indexRef.current % list.length !== i) break;
+        if (reduce) {
+          setTyped(ex.prompt);
+          setLines(ex.reply);
+        } else {
+          await wait(400);
+          for (let n = 1; n <= ex.prompt.length && !dead; n++) {
+            setTyped(ex.prompt.slice(0, n));
+            await wait(30);
+          }
+          await wait(350);
+          for (let n = 1; n <= ex.reply.length && !dead; n++) {
+            setLines(ex.reply.slice(0, n));
+            await wait(700);
+          }
         }
-        if (indexRef.current % list.length !== i) continue; // visitor switched tab: restart
-        await wait(400);
-        for (let n = 1; n <= s.reply.length && !dead; n++) {
-          setLines(n);
-          await wait(600);
-        }
-        for (let t = 0; t < 40 && !dead; t++) {
-          await wait(100);
-          if (indexRef.current % list.length !== i) break;
-        }
-        if (!pinned.current && indexRef.current % list.length === i) {
-          indexRef.current = (i + 1) % list.length;
-          setIndex(indexRef.current);
-        }
-        void shownKey;
+        // While this one is on screen, the next one is already being written.
+        const got = await Promise.race([pending, wait(5500).then(() => "wait" as const)]);
+        const result = got === "wait" ? await pending : got;
+        await wait(reduce ? 6000 : 2500);
+        next = result;
+        pending = fromAI();
       }
     })();
+
     return () => {
       dead = true;
     };
   }, []);
 
-  const s = scenarios[index % scenarios.length];
   return (
     <div className="glass-dark ring-gold-deep/30 mx-auto w-full max-w-xl rounded-3xl p-5 text-left ring-1" aria-label="Example conversation">
-      <div className="mb-4 flex flex-wrap items-center gap-1.5">
-        <p className="text-mint/80 mr-2 text-[11px] font-semibold uppercase tracking-[0.25em]">Example</p>
-        {scenarios.map((sc, i) => (
-          <button
-            key={sc.id}
-            type="button"
-            onClick={() => pick(i)}
-            aria-pressed={i === index % scenarios.length}
-            className={`press rounded-full px-2.5 py-1 text-xs font-semibold ring-1 transition-colors ${
-              i === index % scenarios.length ? "bg-mint text-ink ring-transparent" : "text-cream/70 ring-cream/20 hover:text-cream"
-            }`}
-          >
-            {sc.tab}
-          </button>
-        ))}
-      </div>
+      <p className="text-mint/80 mb-4 text-[11px] font-semibold uppercase tracking-[0.25em]">Example · written by the AI</p>
       <div className="flex justify-end">
         <p dir="auto" className="bg-mint text-ink min-h-9 max-w-[85%] rounded-2xl rounded-br-md px-4 py-2 text-sm font-medium">
           {typed}
-          {typed.length < s.prompt.length && <span className="caret" />}
+          {typed.length < prompt.length && <span className="caret" />}
         </p>
       </div>
-      <div dir={s.rtl ? "auto" : undefined} className="mt-3 min-h-28 space-y-1.5 text-sm leading-6">
-        {s.reply.slice(0, lines).map((l) => (
-          <p key={s.id + l} dir="auto" className="anim-slideup text-cream/90">{l}</p>
+      <div className="mt-3 min-h-28 space-y-1.5 text-sm leading-6">
+        {lines.slice(0, reply.length).map((l, i) => (
+          <p key={i + l} dir="auto" className="anim-slideup text-cream/90">{l}</p>
         ))}
       </div>
     </div>
