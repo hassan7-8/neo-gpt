@@ -24,6 +24,16 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
             <li><Link href="/about" className="hover:text-ink">About</Link></li>
             <li><Link href="/auth?mode=login" className="hover:text-ink">Log in</Link></li>
             <li><Link href="/auth" className="hover:text-ink">Sign up</Link></li>
+            <li>
+              <a
+                href="https://araplhn.org/4/c8f50f5872f322dfd91937eed2ba163a"
+                target="_blank"
+                rel="sponsored nofollow noopener noreferrer"
+                className="hover:text-ink"
+              >
+                Sponsored link
+              </a>
+            </li>
           </ul>
         </div>
         <div className="text-sm">
