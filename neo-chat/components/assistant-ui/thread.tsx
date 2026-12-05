@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { MarkdownText } from "@/components/assistant-ui/markdown-text";
 import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
 import { ToolFallback } from "./tool-fallback";
+import { Hero3DLoader } from "@/components/Hero3DLoader";
 import { PhotoAttachButton, PhotoStrip } from "@/components/assistant-ui/photo-attach";
 
 export const Thread: FC = () => {
@@ -87,8 +88,9 @@ const ThreadWelcome: FC = () => {
     <ThreadPrimitive.Empty>
       <div className="flex w-full max-w-[var(--thread-max-width)] flex-grow flex-col pb-4">
         <div className="anim-slideup flex w-full flex-grow flex-col items-center justify-center text-center">
-          <div className="anim-floaty bg-mint shadow-pop ring-ink/5 mb-5 flex size-16 items-center justify-center rounded-3xl text-3xl ring-1">
-            ✦
+          <div className="relative mb-2 h-44 w-full max-w-xs sm:h-52">
+            <div aria-hidden className="hero-glow absolute inset-4 rounded-full" />
+            <Hero3DLoader interactive />
           </div>
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">What&apos;s on your mind?</h1>
           <p className="text-muted-foreground mt-3 max-w-[42ch] text-pretty text-sm">
