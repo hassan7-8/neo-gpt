@@ -61,13 +61,8 @@ export default function RootLayout({
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-        {/* Ad network scripts */}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script data-cfasync="false" src="https://abscloud.org/1/0b0c3f336d2a85410c852071f13d646e"></script>
       </head>
       <body className={`${dmSans.variable} ${playfair.variable} ${dmSans.className}`}>{children}
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script data-cfasync="false" src="https://bauval.org/14/1b05e1ecca02062bc43a54ef7bcccb8a"></script>
       </body>
     </html>
   );
