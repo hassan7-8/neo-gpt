@@ -1,17 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { look } from "@/lib/weather";
 import { useWeather } from "./useWeather";
+import { WeatherFX, type FxKind } from "./WeatherFX";
+
+type Mode = "off" | "live" | "rain" | "snow";
+const MODES: { id: Mode; label: string }[] = [
+  { id: "off", label: "Off" },
+  { id: "live", label: "Live" },
+  { id: "rain", label: "Rain" },
+  { id: "snow", label: "Snow" },
+];
+const KEY = "cm-weather-fx";
 
 /** A small weather tab on the right edge of every page. Click it to open the forecast. */
 export function WeatherWidget() {
   const w = useWeather();
   const [open, setOpen] = useState(false);
+  const [mode, setModeState] = useState<Mode>("off");
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    try {
+      const saved = localStorage.getItem(KEY) as Mode | null;
+      if (saved && MODES.some((m) => m.id === saved)) setModeState(saved);
+    } catch {
+      /* storage can be blocked: the effect simply starts off */
+    }
+  }, []);
+  const setMode = (m: Mode) => {
+    setModeState(m);
+    try {
+      localStorage.setItem(KEY, m);
+    } catch {
+      /* ignore */
+    }
+  };
   if (!w) return null; // no data: show nothing rather than a broken box
 
   const now = look(w.code, w.isDay);
+  const fx: FxKind | null = reduced || mode === "off" ? null : mode === "live" ? now.kind : mode;
   return (
+    <>
+    {fx && <WeatherFX kind={fx} night={!w.isDay} />}
     <div className="weather fixed right-0 top-1/3 z-40 flex items-start" data-kind={now.kind} data-night={!w.isDay}>
       {open && (
         <div className="weather-card anim-slideup mr-2 w-60 rounded-2xl p-4 text-sm shadow-xl" role="dialog" aria-label="Weather">
@@ -35,6 +68,27 @@ export function WeatherWidget() {
             ))}
           </ul>
           <p className="mt-3 text-xs italic opacity-80">{now.advice}</p>
+          <div className="mt-3">
+            <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest opacity-70">
+              Weather effect{reduced ? " (paused: reduced motion)" : ""}
+            </p>
+            <div className="grid grid-cols-4 gap-1">
+              {MODES.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setMode(m.id)}
+                  aria-pressed={mode === m.id}
+                  title={m.id === "live" ? `Matches the real weather (${now.label.toLowerCase()})` : undefined}
+                  className={`rounded-lg px-1 py-1.5 text-[11px] font-semibold transition-colors ${
+                    mode === m.id ? "bg-white text-black" : "bg-white/10 hover:bg-white/20"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
       <button
@@ -48,5 +102,6 @@ export function WeatherWidget() {
         <span className="text-xs font-semibold">{w.temp}°</span>
       </button>
     </div>
+    </>
   );
 }
