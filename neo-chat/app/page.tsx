@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Hero3DLoader } from "@/components/Hero3DLoader";
+import { TiltCard } from "@/components/TiltCard";
 import { getUser } from "@/lib/supabase/get-user";
 
 const FEATURES = [
@@ -69,7 +71,11 @@ export default async function Home() {
             </nav>
           </header>
 
-          <section className="py-16 text-center sm:py-24">
+          <section className="pb-16 text-center sm:pb-24">
+            <div className="relative mx-auto mb-2 h-64 w-full max-w-md sm:h-80">
+              <div aria-hidden className="hero-glow absolute inset-6 rounded-full" />
+              <Hero3DLoader />
+            </div>
             <p className="anim-slideup text-mint mb-6 text-xs font-semibold uppercase tracking-[0.3em]">
               By Cheap Mind organization
             </p>
@@ -100,11 +106,11 @@ export default async function Home() {
             <h2 id="features" className="font-display text-center text-4xl font-semibold">What you can do</h2>
             <div className="mt-10 grid gap-5 sm:grid-cols-3">
               {FEATURES.map((f, i) => (
-                <div key={f.title} className="anim-slideup bg-paper ring-gold-deep/20 shadow-pop-sm rounded-3xl p-7 ring-1" style={{ animationDelay: `${80 * i}ms` }}>
+                <TiltCard key={f.title} className="anim-slideup bg-paper ring-gold-deep/20 shadow-pop-sm rounded-3xl p-7 ring-1" style={{ animationDelay: `${80 * i}ms` }}>
                   <span className="font-display text-gold-deep text-sm font-semibold tracking-widest">{f.n}</span>
                   <h3 className="font-display mt-3 text-2xl font-semibold">{f.title}</h3>
                   <p className="text-ink/70 mt-2 text-sm leading-6">{f.text}</p>
-                </div>
+                </TiltCard>
               ))}
             </div>
           </section>
@@ -114,7 +120,7 @@ export default async function Home() {
             <h2 id="how" className="font-display text-center text-4xl font-semibold">How it works</h2>
             <ol className="mt-10 grid gap-5 sm:grid-cols-3">
               {STEPS.map(([n, title, text]) => (
-                <li key={n} className="ring-gold-deep/20 rounded-3xl p-7 ring-1">
+                <li key={n} className="tilt-card ring-gold-deep/20 rounded-3xl p-7 ring-1">
                   <span className="font-display gold-text text-4xl font-semibold italic">{n}</span>
                   <h3 className="font-display mt-3 text-xl font-semibold">{title}</h3>
                   <p className="text-ink/70 mt-2 text-sm leading-6">{text}</p>
