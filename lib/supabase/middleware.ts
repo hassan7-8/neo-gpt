@@ -24,7 +24,17 @@ export async function updateSession(request: NextRequest) {
   });
 
   // Do not run code between createServerClient and getUser().
-  await supabase.auth.getUser();
+  // This talks to Supabase over the network. If Supabase is slow, paused or
+  // unreachable it must never take the whole site down (504), so give it a
+  // short deadline and let the page load anyway.
+  try {
+    await Promise.race([
+      supabase.auth.getUser(),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]);
+  } catch {
+    // Ignore: the page itself checks the session again when it needs it.
+  }
 
   return response;
 }
