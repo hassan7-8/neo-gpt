@@ -343,3 +343,26 @@ a.bg-mint::after, button.bg-mint::after {
   .marquee-track, .caret { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---- Weather tab ---- */
+.weather-tab, .weather-card {
+  color: #fff;
+  background: linear-gradient(160deg, oklch(0.62 0.13 245), oklch(0.45 0.14 265));
+  backdrop-filter: blur(10px);
+}
+.weather[data-kind="clear"] .weather-tab, .weather[data-kind="clear"] .weather-card { background: linear-gradient(160deg, oklch(0.78 0.14 75), oklch(0.62 0.17 45)); }
+.weather[data-kind="rain"] .weather-tab, .weather[data-kind="rain"] .weather-card,
+.weather[data-kind="storm"] .weather-tab, .weather[data-kind="storm"] .weather-card { background: linear-gradient(160deg, oklch(0.5 0.05 250), oklch(0.32 0.06 265)); }
+.weather[data-kind="fog"] .weather-tab, .weather[data-kind="fog"] .weather-card { background: linear-gradient(160deg, oklch(0.62 0.02 250), oklch(0.46 0.02 250)); }
+.weather[data-kind="snow"] .weather-tab, .weather[data-kind="snow"] .weather-card { background: linear-gradient(160deg, oklch(0.72 0.06 230), oklch(0.55 0.08 245)); }
+.weather[data-night="true"] .weather-tab, .weather[data-night="true"] .weather-card { background: linear-gradient(160deg, oklch(0.32 0.08 270), oklch(0.2 0.06 280)); }
+.weather-icon { display: inline-block; animation: weather-bob 4s ease-in-out infinite; }
+.weather[data-kind="clear"] .weather-icon { animation: weather-spin 24s linear infinite; }
+@keyframes weather-bob { 50% { transform: translateY(-3px); } }
+@keyframes weather-spin { to { transform: rotate(360deg); } }
+
+/* ---- Scroll progress line ---- */
+.scroll-progress { background: linear-gradient(90deg, oklch(0.78 0.12 85), oklch(0.9 0.1 90), oklch(0.7 0.14 70)); box-shadow: 0 0 10px oklch(0.8 0.12 85 / 0.7); transition: transform 0.1s linear; }
+@media (prefers-reduced-motion: reduce) {
+  .weather-icon { animation: none !important; }
+}

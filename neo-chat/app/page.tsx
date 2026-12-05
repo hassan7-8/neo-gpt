@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { Marquee } from "@/components/Marquee";
 import { DemoChat } from "@/components/DemoChat";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { getUser } from "@/lib/supabase/get-user";
 
 const FEATURES = [
@@ -55,6 +56,7 @@ export default async function Home() {
 
   return (
     <div className="bg-cream text-ink min-h-screen">
+      <ScrollProgress />
       {/* Dark, luxurious hero */}
       <div className="bg-ink text-cream relative overflow-hidden">
         <Spotlight />

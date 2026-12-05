@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { WeatherWidget } from "@/components/WeatherWidget";
 
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
@@ -53,6 +54,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${dmSans.variable} ${playfair.variable} ${dmSans.className}`}>{children}
+        <WeatherWidget />
       </body>
     </html>
   );
