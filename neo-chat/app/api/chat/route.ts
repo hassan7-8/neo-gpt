@@ -153,6 +153,20 @@ export async function POST(req: Request) {
     system: SYSTEM_PROMPT + personalise(meta),
     messages: recent,
     maxTokens: 900,
+    maxRetries: 3,
   });
-  return result.toDataStreamResponse();
+  return result.toDataStreamResponse({
+    // By default the AI SDK hides the real problem and the chat just shows an
+    // empty bubble. Say what happened so the person (and the Vercel log) can tell.
+    getErrorMessage: (error) => {
+      console.error("chat error:", error);
+      const text = String((error as { message?: unknown })?.message ?? error).toLowerCase();
+      const status = (error as { statusCode?: number })?.statusCode;
+      if (status === 429 || text.includes("rate") || text.includes("too many"))
+        return "The AI service is busy right now (too many requests). Please wait a few seconds and send again.";
+      if (status === 401 || status === 402 || status === 403 || text.includes("api key") || text.includes("balance"))
+        return "The AI service refused the request (key or credit problem). The site owner needs to check the AI key.";
+      return "The AI didn't answer this time. Please send your message again.";
+    },
+  });
 }
