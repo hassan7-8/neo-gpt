@@ -52,6 +52,12 @@ export default function RootLayout({
           name="google-site-verification"
           content="UrUZ-nqxdKB5WZkoimEGyxPtGy0IG5PYj_KS4QD1Rso"
         />
+        {/* Google AdSense site code */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8621118119905256"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className={`${dmSans.variable} ${playfair.variable} ${dmSans.className}`}>{children}
         <WeatherWidget />
