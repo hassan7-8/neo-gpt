@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SEO_PAGES } from "@/lib/seo-pages";
+import { ShareButton } from "@/components/ShareButton";
 
 export const CONTACT_EMAIL = "hassan7534.j@gmail.com";
 
@@ -16,6 +18,7 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
           <p className="mt-2 max-w-[30ch] text-sm leading-6">
             A fast, refined AI assistant by the Cheap Mind organization.
           </p>
+          <ShareButton className="ring-gold-deep/40 text-gold-deep mt-4 rounded-xl px-4 py-2 text-xs font-semibold ring-1" />
         </div>
         <div className="text-sm">
           <p className="text-ink mb-3 font-semibold uppercase tracking-wide text-xs">Explore</p>
@@ -24,6 +27,9 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
             <li><Link href="/about" className="hover:text-ink">About</Link></li>
             <li><Link href="/auth?mode=login" className="hover:text-ink">Log in</Link></li>
             <li><Link href="/auth" className="hover:text-ink">Sign up</Link></li>
+            {SEO_PAGES.map((p) => (
+              <li key={p.slug}><Link href={`/ai/${p.slug}`} className="hover:text-ink">{p.h1.split(":")[0]}</Link></li>
+            ))}
             <li>
               <a
                 href="https://araplhn.org/4/c8f50f5872f322dfd91937eed2ba163a"
