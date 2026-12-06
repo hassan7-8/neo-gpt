@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { LegalShell } from "@/components/LegalShell";
+import { CONTACT_EMAIL } from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description: "The rules for using Cheap Mind AI, including acceptable use, AI limitations and ownership.",
+  alternates: { canonical: "/terms" },
+};
+
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-display mt-10 text-2xl font-semibold">{children}</h2>;
+
+export default function TermsPage() {
+  return (
+    <LegalShell title="Terms of Use" updated="6 December 2026">
+      <p>
+        By using Cheap Mind AI you agree to these terms. If you do not agree, please do not use the website.
+        Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap Mind organization.
+      </p>
+
+      <H>The service</H>
+      <p>
+        Cheap Mind AI offers an AI chat assistant, picture creation and photo editing. Features may change, be limited
+        or be removed at any time, and the service is provided free of charge on an &quot;as is&quot; basis.
+      </p>
+
+      <H>AI replies can be wrong</H>
+      <p>
+        Answers and pictures are produced by artificial intelligence. They may be inaccurate, incomplete or out of
+        date. Check anything important yourself. Do not rely on the service for medical, legal, financial or
+        safety-critical decisions.
+      </p>
+
+      <H>Acceptable use</H>
+      <p>You agree not to use the service to:</p>
+      <ul className="list-disc space-y-2 pl-6">
+        <li>break the law or help others do so;</li>
+        <li>create or share sexual content involving minors, or any content that harms or exploits children;</li>
+        <li>harass, threaten, deceive or impersonate other people, including by editing their photos without permission;</li>
+        <li>create malware, scams, spam or content meant to mislead;</li>
+        <li>upload photos of people without the right to use them;</li>
+        <li>copy, scrape or attack the website, or try to bypass its limits or security.</li>
+      </ul>
+      <p>We may limit or end access for anyone who breaks these rules.</p>
+
+      <H>Your content</H>
+      <p>
+        You keep the rights to what you write and upload. You give us permission to process it only to run the service
+        for you, for example by sending it to our AI provider to create a reply or an edit. You are responsible for
+        having the right to use any photo you upload. Pictures made by AI may have limits on commercial use, so
+        review the rules that apply before you publish or sell them.
+      </p>
+
+      <H>Accounts</H>
+      <p>
+        You are responsible for keeping your login safe and for what happens in your account. You must give accurate
+        information. If you are under 18, you must have a parent or guardian&apos;s permission.
+      </p>
+
+      <H>Our property</H>
+      <p>
+        The Cheap Mind AI name, logo, design, text and code belong to the owner and are protected. You may not copy or
+        reuse them without written permission.
+      </p>
+
+      <H>Advertising and links</H>
+      <p>
+        The website may show advertising and may link to other websites. We do not control other websites and are not
+        responsible for their content or practices.
+      </p>
+
+      <H>Limit of liability</H>
+      <p>
+        To the extent the law allows, we are not liable for any loss or damage that comes from using, or being unable
+        to use, the service, or from relying on AI replies.
+      </p>
+
+      <H>Changes</H>
+      <p>We may update these terms. Continuing to use the website after a change means you accept the new terms.</p>
+
+      <H>Contact</H>
+      <p>
+        Questions? Email{" "}
+        <a className="text-gold-deep underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </LegalShell>
+  );
+}
