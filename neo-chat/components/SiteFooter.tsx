@@ -25,21 +25,12 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
           <ul className="space-y-2">
             <li><Link href="/chat" className="hover:text-ink">Chat</Link></li>
             <li><Link href="/about" className="hover:text-ink">About</Link></li>
+            <li><Link href="/guides" className="hover:text-ink">Guides</Link></li>
             <li><Link href="/auth?mode=login" className="hover:text-ink">Log in</Link></li>
             <li><Link href="/auth" className="hover:text-ink">Sign up</Link></li>
             {SEO_PAGES.map((p) => (
               <li key={p.slug}><Link href={`/ai/${p.slug}`} className="hover:text-ink">{p.h1.split(":")[0]}</Link></li>
             ))}
-            <li>
-              <a
-                href="https://araplhn.org/4/c8f50f5872f322dfd91937eed2ba163a"
-                target="_blank"
-                rel="sponsored nofollow noopener noreferrer"
-                className="hover:text-ink"
-              >
-                Sponsored link
-              </a>
-            </li>
           </ul>
         </div>
         <div className="text-sm">
@@ -53,9 +44,14 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
           <p>Organization: Cheap Mind</p>
         </div>
       </div>
-      <p className="border-ink/5 border-t py-6 text-xs">
-        © {new Date().getFullYear()} Cheap Mind organization. All rights reserved.
-      </p>
+      <div className="border-ink/5 flex flex-wrap items-center justify-between gap-3 border-t py-6 text-xs">
+        <p>© {new Date().getFullYear()} Cheap Mind organization. All rights reserved.</p>
+        <nav className="flex gap-4" aria-label="Legal">
+          <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <Link href="/contact" className="hover:text-ink">Contact</Link>
+        </nav>
+      </div>
     </footer>
   );
 }

@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import { LegalShell } from "@/components/LegalShell";
+import { CONTACT_EMAIL } from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How Cheap Mind AI collects, uses and protects information, including cookies and advertising.",
+  alternates: { canonical: "/privacy" },
+};
+
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-display mt-10 text-2xl font-semibold">{children}</h2>;
+
+export default function PrivacyPage() {
+  return (
+    <LegalShell title="Privacy Policy" updated="6 December 2026">
+      <p>
+        This policy explains what information Cheap Mind AI (&quot;we&quot;, &quot;us&quot;) handles when you use
+        https://dark-synapse.vercel.app and how we protect it. Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap
+        Mind organization. If you do not agree with this policy, please do not use the website.
+      </p>
+
+      <H>Information we collect</H>
+      <ul className="list-disc space-y-2 pl-6">
+        <li><b>Account details.</b> If you sign up, we receive your email address and, if you use Google or X to log in, your name and profile picture from that service. Passwords are handled by our login provider, Supabase, and are never visible to us.</li>
+        <li><b>Profile and settings.</b> Things you choose to add, such as a display name, photo, AI preferences, theme and sound settings.</li>
+        <li><b>Your messages.</b> What you type into the chat is sent to our AI provider (Pollinations) to create a reply. If you are logged in, chats you save are stored in your account so you can open them again. You can delete saved chats at any time.</li>
+        <li><b>Photos you upload.</b> Photos for editing are stored temporarily to make your edit and are then deleted. Profile pictures stay until you remove them.</li>
+        <li><b>Approximate location.</b> To show local weather, your approximate city is worked out from your internet connection by our hosting provider. We do not ask for GPS, and we do not store it.</li>
+        <li><b>Technical data.</b> Our hosting provider (Vercel) may log basic technical data such as IP address, browser type and pages visited, for security and to keep the site running.</li>
+        <li><b>Messages to us.</b> If you email us, we keep your message and address so that we can reply.</li>
+      </ul>
+
+      <H>How we use information</H>
+      <ul className="list-disc space-y-2 pl-6">
+        <li>To provide the chat, image and photo-editing features and to remember your settings and saved chats.</li>
+        <li>To keep the website secure, prevent abuse and fix problems.</li>
+        <li>To understand how the site is used and to improve it.</li>
+        <li>To show advertising that helps keep the service free.</li>
+      </ul>
+      <p>We do not sell your personal information.</p>
+
+      <H>Cookies and similar storage</H>
+      <p>
+        We use cookies and your browser&apos;s local storage to keep you logged in and to remember settings such as
+        theme, typing sound and weather effect. You can clear these in your browser at any time, but some features may
+        stop working while logged out.
+      </p>
+
+      <H>Advertising and Google AdSense</H>
+      <p>
+        We may show ads provided by Google AdSense. Third-party vendors, including Google, use cookies to serve ads
+        based on a user&apos;s prior visits to this website or other websites. Google&apos;s use of advertising cookies
+        enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the
+        internet. You may opt out of personalised advertising by visiting{" "}
+        <a className="text-gold-deep underline" href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+        You can also learn how Google uses information from sites that use its services at{" "}
+        <a className="text-gold-deep underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>.
+        Where required by law (for example for visitors in the European Economic Area, the United Kingdom and
+        Switzerland), we ask for your consent before personalised ads are shown.
+      </p>
+
+      <H>Other services we use</H>
+      <ul className="list-disc space-y-2 pl-6">
+        <li><b>Supabase</b> for login, profile data, saved chats and file storage.</li>
+        <li><b>Vercel</b> for hosting.</li>
+        <li><b>Pollinations</b> to generate AI text and pictures from your messages.</li>
+        <li><b>Open-Meteo</b> for weather data (it receives approximate coordinates, not your identity).</li>
+        <li><b>Google</b> for login (if you choose it), search listing and advertising.</li>
+      </ul>
+      <p>Each of these services has its own privacy policy, and we encourage you to read them.</p>
+
+      <H>Do not share sensitive information</H>
+      <p>
+        Please do not type passwords, bank details, identity numbers or other highly sensitive information into the
+        chat. AI replies can be wrong, so do not rely on them for medical, legal or financial decisions.
+      </p>
+
+      <H>Children</H>
+      <p>
+        Cheap Mind AI is a general-audience website and is not directed at children under 13. We do not knowingly
+        collect personal information from children under 13. If you are under 18, please use the service with a
+        parent or guardian&apos;s permission. If you believe a child has given us personal information, contact us and
+        we will delete it.
+      </p>
+
+      <H>Your choices and rights</H>
+      <p>
+        You can edit your profile, export your data and delete saved chats from your profile page. To delete your
+        account or ask what we hold about you, email us. Depending on where you live you may have legal rights to
+        access, correct or erase your data, and we will respect them.
+      </p>
+
+      <H>Data security and retention</H>
+      <p>
+        We use trusted providers and secure connections (HTTPS) to protect your information. No method of transfer or
+        storage is perfectly secure, so we cannot guarantee absolute security. We keep account data while your account
+        is active and delete it when you ask us to, unless the law requires us to keep it.
+      </p>
+
+      <H>Changes to this policy</H>
+      <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
+
+      <H>Contact</H>
+      <p>
+        Questions about this policy? Email{" "}
+        <a className="text-gold-deep underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </LegalShell>
+  );
+}
