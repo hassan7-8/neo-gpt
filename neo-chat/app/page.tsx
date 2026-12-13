@@ -27,7 +27,7 @@ const STEPS = [
 const FAQ = [
   ["Is it really free?", "Yes. Guests can chat with a small free allowance, and a free account unlocks more, plus Nano Image."],
   ["Do I need to log in?", "No. You can try the chat right away. Logging in unlocks images and removes the guest limit."],
-  ["Who owns Cheap Mind AI?", "Cheap Mind AI is owned and created by MUHAMMAD.HASSAN of the Cheap Mind organization."],
+  ["Who owns Cheap Mind AI?", "Cheap Mind AI is a website owned and built by MUHAMMAD.HASSAN of the Cheap Mind organization. Its replies are written by third-party AI models."],
   ["Is my account safe?", "Login is handled by Supabase. We never store passwords in our code, and you can sign in with Google or X instead of a password."],
 ];
 
