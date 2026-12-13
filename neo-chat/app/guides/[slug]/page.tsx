@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   };
   const others = ARTICLES.filter((x) => x.slug !== a.slug).slice(0, 3);
   return (
-    <LegalShell title={a.title}>
+    <LegalShell title={a.title} ads>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="text-ink/55 -mt-4 text-sm">{a.date} · {a.minutes} min read</p>
       {a.sections.map((s) => (
