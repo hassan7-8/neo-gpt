@@ -7,11 +7,12 @@ export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
   description:
-    "Cheap Mind AI is a fast, refined AI assistant created by MUHAMMAD.HASSAN of the Cheap Mind organization.",
+    "Cheap Mind AI is a fast, refined AI assistant website built and owned by MUHAMMAD.HASSAN of the Cheap Mind organization.",
 };
 
 const FACTS = [
-  ["Owner & creator", "MUHAMMAD.HASSAN"],
+  ["Owner & website builder", "MUHAMMAD.HASSAN"],
+  ["AI models", "Replies are written by third-party AI services, not trained by the owner"],
   ["Organization", "Cheap Mind organization"],
   ["What it does", "Fast answers and picture creation with Nano Image"],
   ["Contact", CONTACT_EMAIL],
