@@ -7,7 +7,9 @@ export type Article = {
   sections: { h: string; p: string[] }[];
 };
 
-export const ARTICLES: Article[] = [
+import { MORE } from "./articles-more";
+
+const BASE: Article[] = [
   {
     slug: "how-to-write-a-good-cv",
     title: "How to Write a Good CV: A Simple Step-by-Step Guide",
@@ -121,5 +123,7 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+export const ARTICLES: Article[] = [...BASE, ...MORE];
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);

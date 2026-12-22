@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ShareButton } from "@/components/ShareButton";
+import { MainNav } from "@/components/MainNav";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { SEO_PAGES, pageBySlug } from "@/lib/seo-pages";
 
 export const dynamicParams = false;
@@ -36,12 +38,14 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
   return (
     <div className="bg-cream text-ink min-h-screen px-5 sm:px-8">
       <div className="mx-auto max-w-3xl">
+        <AdSenseScript />
         <header className="flex items-center justify-between py-6">
           <Logo />
           <Link href="/chat" className="press lift bg-mint text-ink ring-gold-deep/30 rounded-xl px-4 py-2 text-sm font-semibold ring-1">
             Open chat
           </Link>
         </header>
+        <MainNav />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         <main className="py-8">
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">{page.h1}</h1>

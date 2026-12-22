@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { CONTACT_EMAIL, SiteFooter } from "@/components/SiteFooter";
+import { MainNav } from "@/components/MainNav";
+import { AdSenseScript } from "@/components/AdSenseScript";
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,6 +24,7 @@ export default function AboutPage() {
   return (
     <div className="bg-cream text-ink min-h-screen px-5 sm:px-8">
       <div className="mx-auto max-w-4xl">
+        <AdSenseScript />
         <header className="flex items-center justify-between py-6">
           <Logo />
           <nav className="flex items-center gap-2 text-sm font-semibold">
@@ -30,6 +33,7 @@ export default function AboutPage() {
             </Link>
           </nav>
         </header>
+        <MainNav />
 
         <main>
           <section className="py-14 sm:py-20">
@@ -39,7 +43,7 @@ export default function AboutPage() {
             </h1>
             <p className="text-ink/70 mt-6 max-w-[58ch] text-pretty text-lg leading-8">
               Cheap Mind AI is an AI assistant built to feel effortless: ask a question, get a clear answer
-              quickly, or turn an idea into a picture with Nano Image. It is created and owned by
+              quickly, or turn an idea into a picture with Nano Image. The website is built and owned by
               MUHAMMAD.HASSAN and belongs to the Cheap Mind organization.
             </p>
           </section>
@@ -67,6 +71,35 @@ export default function AboutPage() {
                 <p className="text-ink/70 mt-2 text-sm leading-6">{d}</p>
               </div>
             ))}
+          </section>
+          <section className="max-w-3xl space-y-4 py-10 text-[15px] leading-7">
+            <h2 className="font-display text-3xl font-semibold">What Cheap Mind AI does</h2>
+            <p>
+              Cheap Mind AI lets you chat with an AI assistant in English, Urdu or Roman Urdu, create pictures from
+              a short description, and edit your own photos with words. You can use it as a guest, or create a free
+              account to save your chats and set your preferences. It runs in a web browser on phones and computers,
+              so there is nothing to install.
+            </p>
+            <h2 className="font-display pt-4 text-3xl font-semibold">How the AI part works</h2>
+            <p>
+              The replies and pictures are produced by third-party AI services. The owner built the website, the
+              design and the features around them, but did not train those AI models. AI can make mistakes, so
+              please check important facts, and do not rely on it for medical, legal or financial decisions.
+            </p>
+            <h2 className="font-display pt-4 text-3xl font-semibold">Our written guides</h2>
+            <p>
+              Besides the tool, we publish practical guides on topics such as writing a CV, planning your study time,
+              learning English and using AI wisely. You can read them in our <Link href="/guides" className="text-gold-deep underline">Guides section</Link>.
+              The guides are written for general information and are reviewed and updated when we find mistakes. If
+              you spot one, please <Link href="/contact" className="text-gold-deep underline">tell us</Link>.
+            </p>
+            <h2 className="font-display pt-4 text-3xl font-semibold">Advertising and independence</h2>
+            <p>
+              The service is free to use. To pay for it, the website may show advertising from Google AdSense. Ads
+              never change the answers the AI gives. Read how we handle information in our{" "}
+              <Link href="/privacy" className="text-gold-deep underline">Privacy Policy</Link> and our{" "}
+              <Link href="/terms" className="text-gold-deep underline">Terms of Use</Link>.
+            </p>
           </section>
         </main>
 

@@ -8,6 +8,8 @@ import { TiltCard } from "@/components/TiltCard";
 import { Reveal } from "@/components/Reveal";
 import { Spotlight } from "@/components/Spotlight";
 import { Marquee } from "@/components/Marquee";
+import { MainNav } from "@/components/MainNav";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { DemoChat } from "@/components/DemoChat";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { getUser } from "@/lib/supabase/get-user";
@@ -56,6 +58,7 @@ export default async function Home() {
 
   return (
     <div className="bg-cream text-ink min-h-screen">
+      <AdSenseScript />
       <ScrollProgress />
       {/* Dark, luxurious hero */}
       <div className="bg-ink text-cream relative overflow-hidden">
@@ -77,6 +80,7 @@ export default async function Home() {
               </Link>
             </nav>
           </header>
+          <MainNav dark />
 
           <section className="pb-16 text-center sm:pb-24">
             <div className="relative mx-auto mb-2 h-64 w-full max-w-md sm:h-80">
