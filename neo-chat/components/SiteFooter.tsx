@@ -49,6 +49,7 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
         <nav className="flex gap-4" aria-label="Legal">
           <Link href="/privacy" className="hover:text-ink">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <Link href="/disclaimer" className="hover:text-ink">Disclaimer</Link>
           <Link href="/contact" className="hover:text-ink">Contact</Link>
         </nav>
       </div>
