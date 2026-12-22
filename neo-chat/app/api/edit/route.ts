@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/supabase/get-user";
 import { SUPABASE_URL } from "@/lib/supabase/config";
+import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
 
 export const maxDuration = 60;
 
@@ -25,6 +26,7 @@ export async function GET(req: Request) {
   const seed = Number.parseInt(searchParams.get("seed") ?? "", 10);
 
   if (!prompt) return new Response("Missing instructions", { status: 400 });
+  if (isBlockedPrompt(prompt)) return new Response(BLOCKED_MESSAGE, { status: 400 });
   if (images.length === 0 || !images.every(isOurPhoto)) {
     return new Response("Missing or invalid photo", { status: 400 });
   }
@@ -36,6 +38,7 @@ export async function GET(req: Request) {
   url.searchParams.set("model", images.length > 1 ? MODEL_MANY : MODEL_ONE);
   url.searchParams.set("image", images.join(","));
   url.searchParams.set("seed", String(Number.isFinite(seed) ? seed : -1));
+  url.searchParams.set("safe", "true");
 
   try {
     const upstream = await fetch(url, {

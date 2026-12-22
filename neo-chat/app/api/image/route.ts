@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/supabase/get-user";
+import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
 export const maxDuration = 60;
 
 const IMAGE_BASE = "https://gen.pollinations.ai/image";
@@ -15,6 +16,9 @@ export async function GET(req: Request) {
   if (!prompt) {
     return new Response("Missing prompt", { status: 400 });
   }
+  if (isBlockedPrompt(prompt)) {
+    return new Response(BLOCKED_MESSAGE, { status: 400 });
+  }
   if (!process.env.POLLINATIONS_API_KEY) {
     return new Response("POLLINATIONS_API_KEY is not set", { status: 500 });
   }
@@ -23,6 +27,7 @@ export async function GET(req: Request) {
   url.searchParams.set("model", IMAGE_MODEL);
   url.searchParams.set("width", "1024");
   url.searchParams.set("height", "1024");
+  url.searchParams.set("safe", "true"); // ask the image service to apply its safety filter
   url.searchParams.set("seed", String(Number.isFinite(seed) ? seed : -1));
 
   try {

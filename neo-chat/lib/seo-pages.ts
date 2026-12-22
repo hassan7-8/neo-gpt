@@ -8,6 +8,7 @@ export type SeoPage = {
   prompts: string[];
   faq: [string, string][];
   related: string[];
+  tips: string[];
 };
 
 export const SEO_PAGES: SeoPage[] = [
@@ -26,6 +27,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["Can it listen to my voice?", "Yes. Tap the microphone and speak. Voice input depends on your browser and the voices on your device."],
     ],
     related: ["ai-homework-helper", "ai-caption-writer"],
+    tips: ["Write the way you normally would. If you mix Urdu and English, the AI usually follows your style. If you want a different language or tone in the reply, say so in the same message, for example: 'Reply in simple Urdu script.'", "For important or formal text, such as a letter to a school or an office, ask for a draft and then read it carefully yourself. Machine-written Urdu can sound stiff or choose an unusual word, so a fluent speaker should check anything that really matters.", "Voice typing depends on your browser and device. Chrome and Edge usually work best. If it does not recognise your speech, speak slowly in a quiet place or type the first sentence yourself."],
   },
   {
     slug: "free-ai-image-generator",
@@ -42,6 +44,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["Who owns the pictures I make?", "Check the rules that apply to your use. AI pictures can have limits for commercial use, so review them before selling or publishing."],
     ],
     related: ["ai-photo-editor-free", "ai-caption-writer"],
+    tips: ["Describe the subject first, then the place, then the style. For example: 'a small wooden boat on a calm lake at sunrise, watercolor.' Short, concrete descriptions usually beat long, vague ones.", "AI pictures can contain mistakes such as strange hands or unreadable lettering. If a result is not right, change one detail at a time and try again instead of rewriting the whole description.", "Do not ask for pictures of real people without their permission, and do not use the tool for sexual, hateful or deceptive images. Requests like that are blocked. Check the rules that apply before you use a picture commercially."],
   },
   {
     slug: "ai-photo-editor-free",
@@ -58,6 +61,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["What photo types work best?", "Clear, well-lit photos where the subject is easy to see."],
     ],
     related: ["free-ai-image-generator", "ai-caption-writer"],
+    tips: ["Use a clear, well-lit photo where the subject is easy to see, and give one clear instruction at a time, such as 'replace the background with a green park.' Several small edits usually work better than one huge change.", "For a virtual try-on, upload a photo of the person first and a photo of the clothing second, then describe how they should be combined. Results can vary, so treat them as a preview and not a perfect fitting.", "Only edit photos you have the right to use. Do not edit other people's photos without their permission. Your uploaded photo is used only for your edit and is then removed from our storage."],
   },
   {
     slug: "ai-homework-helper",
@@ -74,6 +78,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["Is it free for students?", "Yes. It is free to start."],
     ],
     related: ["free-ai-chat-urdu", "ai-cv-maker"],
+    tips: ["Tell the AI your level and what you already know, for example: 'I am in class 9 and I understand addition of fractions but not subtraction.' The explanation will then match your level.", "After you read an explanation, close the page and try to explain the idea in your own words, or ask the AI to quiz you with three questions. Testing yourself is one of the best ways to remember what you learn.", "Use the AI to understand the method, then do your own homework. Your teachers can tell the difference, and you will need the skill in the exam. Always check facts, numbers and formulas against your textbook."],
   },
   {
     slug: "ai-cv-maker",
@@ -90,6 +95,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["Is it free?", "Yes, it is free to start."],
     ],
     related: ["ai-homework-helper", "free-ai-chat-urdu"],
+    tips: ["Start by telling the AI the job you want, then your education, skills and any experience, projects or volunteering. It can then write bullet points that show results, such as 'handled about 40 customer calls a day.'", "Keep your CV honest and short, usually one page. Remove anything you cannot talk about confidently in an interview, and check dates, names and spelling yourself before you send it.", "Practise out loud. Ask the AI to act as the interviewer, answer in your own words, and then ask what could be clearer. Do not memorise AI-written answers word for word; use them as a guide."],
   },
   {
     slug: "ai-caption-writer",
@@ -106,6 +112,7 @@ export const SEO_PAGES: SeoPage[] = [
       ["Does it make hashtags?", "Yes. Ask for hashtags and it will suggest some."],
     ],
     related: ["free-ai-image-generator", "free-ai-chat-urdu"],
+    tips: ["Give the AI the mood and the audience, for example: 'a calm, short caption for a sunset photo, for friends.' Ask for three or five options, then pick one and change it so that it sounds like you.", "Keep hashtags relevant. A few specific tags that describe the photo or place work better than a long list of general ones.", "Read every caption before you post it. Make sure it fits the photo, is respectful to the people in it, and does not include facts you are not sure about."],
   },
 ];
 

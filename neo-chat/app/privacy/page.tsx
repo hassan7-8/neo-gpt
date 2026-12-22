@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="6 December 2026">
+    <LegalShell title="Privacy Policy" updated="22 December 2026">
       <p>
         This policy explains what information Cheap Mind AI (&quot;we&quot;, &quot;us&quot;) handles when you use
         https://dark-synapse.vercel.app and how we protect it. Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap
@@ -53,10 +53,21 @@ export default function PrivacyPage() {
         enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the
         internet. You may opt out of personalised advertising by visiting{" "}
         <a className="text-gold-deep underline" href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
-        You can also learn how Google uses information from sites that use its services at{" "}
+        You can also opt out of some third-party vendors&apos; use of cookies for personalised advertising at{" "}
+        <a className="text-gold-deep underline" href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>. You can learn how Google uses information from sites that use its services at{" "}
         <a className="text-gold-deep underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>.
         Where required by law (for example for visitors in the European Economic Area, the United Kingdom and
         Switzerland), we ask for your consent before personalised ads are shown.
+      </p>
+
+      <H>Technologies that collect information</H>
+      <p>
+        Like most websites, we and our partners may use cookies, web beacons (small invisible images), local storage,
+        IP addresses and similar identifiers. They are used to keep you logged in, remember settings, measure how the
+        site is used, keep it secure, and, where ads are shown, to deliver and measure advertising. Advertising
+        partners such as Google may place and read their own cookies in your browser. We do not control those cookies,
+        and their use is covered by the partner&apos;s own privacy policy. You can block or delete cookies in your
+        browser settings.
       </p>
 
       <H>Other services we use</H>

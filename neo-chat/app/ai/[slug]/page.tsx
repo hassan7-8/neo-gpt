@@ -5,7 +5,6 @@ import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ShareButton } from "@/components/ShareButton";
 import { MainNav } from "@/components/MainNav";
-import { AdSenseScript } from "@/components/AdSenseScript";
 import { SEO_PAGES, pageBySlug } from "@/lib/seo-pages";
 
 export const dynamicParams = false;
@@ -38,7 +37,6 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
   return (
     <div className="bg-cream text-ink min-h-screen px-5 sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <AdSenseScript />
         <header className="flex items-center justify-between py-6">
           <Logo />
           <Link href="/chat" className="press lift bg-mint text-ink ring-gold-deep/30 rounded-xl px-4 py-2 text-sm font-semibold ring-1">
@@ -68,6 +66,13 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
               <li key={p} dir="auto" className="bg-paper ring-gold-deep/20 rounded-2xl px-5 py-3 text-sm ring-1">{p}</li>
             ))}
           </ul>
+
+          <h2 className="font-display mt-14 text-2xl font-semibold">Tips for better results</h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-7">
+            {page.tips.map((t) => (
+              <p key={t} className="text-ink/80">{t}</p>
+            ))}
+          </div>
 
           <h2 className="font-display mt-14 text-2xl font-semibold">Questions</h2>
           <div className="mt-4 space-y-3">
