@@ -4,146 +4,205 @@ export const MORE: Article[] = [
   {
     slug: "how-to-write-a-professional-email",
     title: "How to Write a Professional Email: Structure, Tone and Examples",
-    description: "A clear guide to writing emails that get answered: subject lines, greetings, the body, polite closings and ready-to-use examples.",
+    description: "A step-by-step method for emails that get answered: subject lines, greetings, the opening line, tone, and two complete examples.",
     date: "2026-12-07",
+    updated: "2026-12-23",
     minutes: 6,
     sections: [
-      { h: "Why email skills still matter", p: [
-        "Email is still the main way people apply for jobs, ask teachers for help, contact companies and work with clients. A clear email saves time for both sides, and it also shapes how the reader sees you before you ever meet. People who write short, polite and well-organised emails are usually answered faster.",
-        "The good news is that professional emails follow a simple pattern. Once you know it, you can write almost any email in a few minutes." ] },
-      { h: "Write a subject line that says what the email is about", p: [
-        "The subject line decides whether your email is opened. Make it specific: \"Application for Junior Accountant position\" is better than \"Job\", and \"Question about assignment 3 deadline\" is better than \"Help\". Keep it under about eight words and put the most important word first.",
-        "Avoid all capital letters, many exclamation marks and vague words like \"urgent\" unless the matter truly is urgent. These make an email look like spam." ] },
-      { h: "Start with the right greeting", p: [
-        "Use the person's name when you know it: \"Dear Ms Khan,\" for a formal email, or \"Hello Ahmed,\" when you already know the person a little. If you do not know the name, \"Dear Hiring Team,\" or \"Dear Sir or Madam,\" is acceptable, although a real name is always better.",
-        "Check the spelling of the name. A misspelled name is one of the quickest ways to look careless." ] },
-      { h: "Put the main point in the first lines", p: [
-        "Busy readers decide in a few seconds whether to keep reading. In the first one or two sentences, say who you are (if needed) and what you want. For example: \"I am writing to ask whether I can submit assignment 3 two days late because of illness.\"",
-        "Then add only the details the reader needs: dates, numbers, what you attach, and what you would like them to do. Use short paragraphs, and if you have several questions, put them in a short list so none is missed." ] },
-      { h: "Keep the tone polite and clear", p: [
-        "A professional tone is respectful, direct and calm. Use simple words, avoid slang and text-message spelling, and do not write in anger. If you are complaining, describe the problem and the result you want without blaming the person.",
-        "Read the email once out loud before sending. If a sentence sounds rude or confusing when spoken, rewrite it." ] },
-      { h: "Close properly and check the details", p: [
-        "End with a clear next step and a polite closing, such as \"Thank you for your time. I look forward to your reply.\" Then sign with \"Kind regards,\" or \"Best regards,\" followed by your full name and, if useful, your phone number.",
-        "Before you press send, check the recipient's address, the spelling, and that you really attached the file you mention. A sample short email: Subject: Request for a reference letter. Dear Mr Raza, I hope you are well. I am applying for a scholarship and would be grateful if you could write a short reference letter by 20 December. I have attached my CV and the scholarship details. Thank you for your time. Kind regards, Sara Ali." ] },
+      { h: "The pattern behind almost every good email", p: [
+        "University writing centres and workplace guides describe the same structure: a specific subject line, a greeting, a clear statement of why you are writing, the details the reader needs, and a polite close. Learn that pattern once and you can write most emails in a few minutes." ] },
+      { h: "Write a subject line that does the work", p: [
+        "Your subject line should say what the email is about, briefly. MIT's communication guidance also notes that subject lines can be cut off on phones, so put the key words first. Vague one-word subjects such as \"Help\" or \"Meeting\" are the standard examples of what not to do." ],
+        example: {
+          title: "Weak and strong subject lines",
+          text: "Weak: \"Help\"  \"Job\"  \"URGENT!!!\"\nStrong: \"Assignment 3: request for two-day extension\"\n\"Application: Junior Accountant, ref JA-14\"\n\"Reference letter request, due 20 December\"",
+        } },
+      { h: "Greet by name and spell it right", p: [
+        "Use the person's name and title when you know them: \"Dear Ms Khan,\". If the recipient has written to you informally, you can follow their lead with \"Hello Ahmed,\". If you do not know a name, find it on the organisation's website first; \"Dear Hiring Team,\" is the fallback. Copy the spelling exactly from their signature or profile." ] },
+      { h: "Put the request in the first two lines", p: [
+        "Busy readers decide quickly whether to read on. Say who you are if needed and what you want straight away, then give only the supporting details: dates, numbers, what is attached and what you want them to do next. Use short paragraphs, and turn several questions into a short numbered list so none is missed." ] },
+      { h: "Tone: calm, specific, respectful", p: [
+        "Avoid slang, text-speak, all capitals and strings of exclamation marks. When you are complaining, describe the facts and the outcome you would like rather than blaming a person. Read the email aloud; if a sentence would sound rude spoken to the person's face, rewrite it." ] },
+      { h: "Two complete examples you can adapt", p: [
+        "Both are invented samples to show structure. Change the details to fit your situation." ],
+        example: {
+          title: "Request for a reference letter",
+          text: "Subject: Reference letter request, due 20 December\n\nDear Mr Raza,\n\nI hope you are well. I am applying for the Merit Scholarship and would be grateful if you could write a short reference letter by 20 December. I have attached my CV and the scholarship criteria.\n\nPlease tell me if you need anything else from me. Thank you for your time.\n\nKind regards,\nSara Ahmed\n0300 0000000",
+        } },
+      { h: "Follow-up email after no reply", p: [
+        "If you have not heard back after a reasonable wait (a few working days for most requests), send one short follow-up in the same thread:" ],
+        example: {
+          title: "Polite follow-up",
+          text: "Subject: Re: Reference letter request, due 20 December\n\nDear Mr Raza,\n\nI wanted to check whether you had a chance to see my request below. The deadline is 20 December, so I am happy to send any extra details that would help.\n\nThank you,\nSara",
+        } },
+      { h: "Last check before you send", p: [
+        "Check the recipient address, the spelling of names, and that the file you mention is actually attached. Avoid \"Reply All\" unless everyone needs the answer. If you used an AI assistant to draft, edit the result so it sounds like you and every fact in it is correct." ] },
+    ],
+    sources: [
+      { t: "Purdue OWL: Email etiquette", u: "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html" },
+      { t: "MIT Communication Lab: Professional email", u: "https://mitcommlab.mit.edu/be/commkit/professional-email" },
     ],
   },
   {
     slug: "time-management-for-students",
     title: "Time Management for Students: 7 Methods That Really Work",
-    description: "Seven practical time-management methods for students, from priority lists to the Pomodoro technique, with simple steps to start today.",
+    description: "Seven free time-management methods for students, including the Pomodoro technique and backward planning, with exact steps and a sample day.",
     date: "2026-12-08",
-    minutes: 6,
+    updated: "2026-12-23",
+    minutes: 7,
     sections: [
-      { h: "Why students run out of time", p: [
-        "Most students do not lack time; they lose it in small pieces. A few minutes on the phone here, an unclear task there, and a big assignment left until the night before. Time management is simply deciding in advance what matters and protecting the time for it.",
-        "You do not need an expensive app or a perfect system. The methods below are simple, free and work for school, college and university." ] },
-      { h: "1. Write everything down", p: [
-        "Your brain is bad at remembering lists. Keep one place, a notebook or a notes app, where you write every task, deadline and exam date. Once tasks are written down, you stop worrying about forgetting them and can think about doing them.",
-        "Spend two minutes each evening adding tomorrow's tasks. This habit alone reduces stress for many students." ] },
-      { h: "2. Choose three priorities a day", p: [
-        "A long list makes people freeze. Instead, pick the three most important tasks for tomorrow and do them first. Anything you finish beyond those three is a bonus.",
-        "Ask yourself two questions: What has the nearest deadline? What will be hardest to catch up on later? Those answers usually decide your priorities." ] },
+      { h: "Why time seems to disappear", p: [
+        "Most students do not lack hours; they lose them in small pieces: unclear tasks, constant phone checks and big jobs left to the last night. Good time management means deciding in advance what matters and protecting time for it. None of the methods below needs an app or money." ] },
+      { h: "1. Keep one capture list", p: [
+        "Write every task, deadline and exam date in one place, a notebook or a notes app. Spend two minutes each evening choosing tomorrow's tasks from it. Writing things down means you no longer need to hold them in your head." ] },
+      { h: "2. Pick three priorities a day", p: [
+        "Choose the three tasks that matter most tomorrow and do them first. Two questions help: What has the nearest deadline? What will be hardest to catch up on later? Anything extra is a bonus, not an obligation." ] },
       { h: "3. Use the Pomodoro technique", p: [
-        "Work for 25 minutes with full focus, then take a 5-minute break. After four rounds, take a longer break of 15 to 30 minutes. The timer creates a small deadline that makes starting easier and keeps your mind fresh.",
-        "During each round, keep your phone in another room or on silent. A single notification can cost you many minutes of focus." ] },
-      { h: "4. Plan backwards from deadlines", p: [
-        "For a big assignment, start at the due date and work backwards. If an essay is due on the 20th, finish research by the 12th, a first draft by the 16th and editing by the 19th. Put these mini-deadlines in your calendar.",
-        "This turns one frightening task into several small ones and removes the last-minute rush." ] },
-      { h: "5. Use your best hours for hard work", p: [
-        "Notice when you think most clearly, perhaps early morning or late evening, and keep that time for difficult subjects. Use lower-energy times for easy jobs like tidying notes or reading.",
-        "A weekly timetable with fixed times for classes, study, meals, exercise and rest makes your day predictable." ] },
-      { h: "6. Say no and rest properly", p: [
-        "You cannot do everything. It is fine to decline an extra activity when an exam is close. Also protect your sleep: a tired brain studies slowly and remembers little. Regular sleep, water, meals and a short walk improve results more than extra hours of poor-quality studying.",
-        "Plan some free time too. Rest that is planned is easier to enjoy and stops you from feeling guilty." ] },
-      { h: "7. Review every week", p: [
-        "Once a week, look at what you completed, what went wrong and what to change. If you always run out of time on Thursdays, move work earlier. A weekly review lets you improve your system instead of repeating the same mistakes.",
-        "Start with just one or two of these methods this week. Small habits that you keep are better than a perfect plan you abandon." ] },
+        "Francesco Cirillo developed this method as a university student in the late 1980s, using a tomato-shaped kitchen timer (pomodoro is Italian for tomato). The standard version is 25 minutes of focused work followed by a 5 minute break, with a longer break after four rounds. Cirillo's rules also say a Pomodoro is not split: if you are interrupted, you restart the round." ],
+        list: [
+          "Choose one task and set a timer for 25 minutes.",
+          "Work on only that task. Keep your phone out of reach.",
+          "When the timer rings, stop and take 5 minutes away from the screen.",
+          "After four rounds take a longer break, 15 to 30 minutes.",
+        ] },
+      { h: "4. Plan backwards from the deadline", p: [
+        "Start from the due date and work backwards, putting each mini-deadline in your calendar." ],
+        example: {
+          title: "Essay due on the 20th",
+          text: "12th: research finished, five sources saved\n14th: outline done\n16th: first draft finished\n18th: edit with fresh eyes, check references\n19th: final read-through and submit early if allowed\n\nThe big task becomes five small ones, and the last night is a buffer rather than a panic.",
+        } },
+      { h: "5. Use your best hours for the hardest work", p: [
+        "Notice when you think most clearly, and give that window to difficult subjects. Use lower-energy hours for easy jobs such as tidying notes. Put class times, study blocks, meals, exercise and rest in a weekly timetable so your days are predictable." ] },
+      { h: "6. Protect sleep and say no sometimes", p: [
+        "The CDC recommends 8 to 10 hours of sleep a night for ages 13 to 17 and 7 or more hours for adults. Giving up sleep to study more usually costs more than it gains. It is also acceptable to decline an extra activity when an exam is close; plan some free time so rest does not turn into guilt." ] },
+      { h: "7. Review every Sunday", p: [
+        "Spend ten minutes each week asking three questions: What did I finish? What kept slipping? What will I change next week? If Thursdays are always overloaded, move work earlier. Start with one or two methods rather than all seven; a small habit you keep is better than a perfect plan you abandon." ] },
+    ],
+    sources: [
+      { t: "Francesco Cirillo, The Pomodoro Technique (publisher page)", u: "https://www.penguinrandomhouse.com/books/555557/the-pomodoro-technique-by-francesco-cirillo/9781524760700/" },
+      { t: "CDC: About Sleep", u: "https://www.cdc.gov/sleep/about/" },
     ],
   },
   {
     slug: "how-to-learn-english-faster",
     title: "How to Learn English Faster: 10 Daily Habits for Beginners and Intermediate Learners",
-    description: "Ten simple daily habits to improve your English speaking, listening, reading and writing, even if you study alone.",
+    description: "Daily habits for listening, reading, speaking and writing, with a 30-minute routine and a vocabulary method you can start today.",
     date: "2026-12-09",
-    minutes: 6,
+    updated: "2026-12-23",
+    minutes: 7,
     sections: [
-      { h: "Small daily practice beats long weekend study", p: [
-        "Language is learned by regular exposure. Twenty to thirty minutes every day gives better results than three hours once a week, because your brain needs repetition to remember words and patterns. The habits below fit into an ordinary day and cost nothing." ] },
-      { h: "Listen every day", p: [
-        "Listen to English you enjoy: short videos, podcasts, news for learners, songs or talks. Start with content that has subtitles, then try without. Do not worry about understanding every word; focus on the main idea first.",
-        "Replay a short clip, write down three new words, and check their meaning. Next day, listen to the same clip again and notice how much more you understand." ] },
-      { h: "Read a little, and read what interests you", p: [
-        "Choose topics you actually like, such as sports, technology, cooking or stories. Reading something you care about makes new words easier to remember. Begin with short articles or graded readers and slowly move to longer texts.",
-        "When you meet a new word, guess its meaning from the sentence first, then check a dictionary. Write the word in a sentence of your own." ] },
-      { h: "Speak out loud, even when alone", p: [
-        "Speaking is a skill, and skills need practice. Describe what you are doing, read an article aloud, or record a one-minute voice note about your day and listen to it. Mistakes are normal and are how you learn.",
-        "If you can, find a language partner or a friend to practise with once or twice a week." ] },
-      { h: "Write a short diary", p: [
-        "Write three to five sentences each day about what happened or what you thought. Keep the sentences simple. Later, ask a teacher or a reliable tool to point out your mistakes, and rewrite the sentence correctly.",
-        "Over a few weeks you will notice that the same mistakes appear less often." ] },
-      { h: "Learn words in groups and phrases", p: [
-        "Instead of memorising single words, learn phrases: \"make a decision\", \"take a break\", \"look forward to\". Phrases show how words are really used and help you sound natural.",
-        "Review new words after one day, three days and one week. This spacing makes them stay in memory." ] },
-      { h: "Use technology wisely", p: [
-        "You can ask an AI assistant to explain a grammar rule with examples, give you practice sentences, or correct a paragraph and explain why. Always compare its explanations with a good dictionary or textbook, because AI can make mistakes.",
-        "Change your phone's language to English, and follow a few English accounts on topics you like, so that English becomes part of your daily life." ] },
-      { h: "Be patient and track progress", p: [
-        "Progress in language can feel slow, then suddenly jump. Keep a small record: how many days you practised, new words learned, a recording from today and one from next month. Seeing the difference keeps you motivated.",
-        "The best method is the one you will actually do every day. Start small, stay regular and enjoy the process." ] },
+      { h: "Little and often beats a long weekend session", p: [
+        "Language is built through repeated exposure. The British Council's LearnEnglish team advises reading and listening to English regularly and taking every chance to speak. Short daily practice fits that advice better than one long session a week." ] },
+      { h: "A 30-minute daily routine", p: [
+        "You can split your half hour like this and change it to suit your level:" ],
+        list: [
+          "10 minutes listening: a short video or podcast about something you like. Replay one minute and write three new words.",
+          "10 minutes reading: a short article or graded reader. Guess new words from context before you check a dictionary.",
+          "5 minutes speaking: say aloud what you did today, or record a one-minute voice note and listen back.",
+          "5 minutes writing: three to five simple sentences in a diary.",
+        ] },
+      { h: "Listen to things you actually enjoy", p: [
+        "Start with subtitles, then try without. Aim for the main idea first and do not stop for every word. Listening to the same short clip again the next day shows you how much you have gained." ] },
+      { h: "Read for the story, not for the dictionary", p: [
+        "Teachers writing for the British Council's TeachingEnglish site recommend extensive reading, which means reading a lot at a comfortable level, and advise not to worry about every unknown word. Choose topics you like, and after reading pick just one or two words to look up." ] },
+      { h: "Speak even when you are alone", p: [
+        "The British Council's speaking advice is that the most powerful way to improve speaking is to use it, and suggests recording yourself. Describe your day aloud, then listen and fix one mistake at a time. If you can, find a language partner for a weekly conversation. Stay safe when meeting people online." ] },
+      { h: "Learn words in phrases", p: [
+        "Learn useful chunks such as \"make a decision\", \"take a break\" and \"look forward to\" instead of single words. Write each new phrase in a sentence about your own life, which makes it easier to remember. Review new phrases after a day, a few days and a week." ],
+        example: {
+          title: "Vocabulary card",
+          text: "Phrase: look forward to\nMeaning: feel happy about something that will happen\nMy sentence: I look forward to the weekend because I am visiting my cousins.\nCommon mistake: after \"to\" use -ing, not the base verb (look forward to seeing, not to see).",
+        } },
+      { h: "Use AI as a tutor, with a dictionary beside it", p: [
+        "An assistant can explain a grammar rule with examples, make practice sentences, or correct a paragraph and say why. Compare explanations with a good dictionary or textbook, since AI can be wrong. Changing your phone's language to English adds free daily exposure." ] },
+      { h: "Track progress you can see", p: [
+        "Save a one-minute recording this week and another in a month. Note days practised and phrases learned. Progress can feel slow and then jump, and a visible record keeps you going." ] },
+    ],
+    sources: [
+      { t: "British Council LearnEnglish: Improve your English level", u: "https://learnenglish.britishcouncil.org/level/improve-your-english-level" },
+      { t: "TeachingEnglish (British Council): Habit formation, 5-minute tips for improving your English", u: "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/habit-formation-5-minute-tips-improving-your" },
     ],
   },
   {
     slug: "how-ai-image-generators-work",
     title: "How AI Image Generators Work, Explained in Simple Words",
-    description: "A plain-language explanation of how AI turns a sentence into a picture, what its limits are, and how to write better image prompts.",
+    description: "How diffusion models turn text into pictures, why results vary, how to write better image prompts, and what the law currently says about ownership.",
     date: "2026-12-10",
-    minutes: 6,
+    updated: "2026-12-23",
+    minutes: 7,
     sections: [
       { h: "From a sentence to a picture", p: [
-        "When you type \"a cat astronaut floating in space\" into an AI image generator and receive a picture seconds later, it can feel like magic. It is actually mathematics and a very large amount of training. This guide explains the main idea without technical language.",
-        "Understanding the basics also helps you write better prompts and know what to expect." ] },
-      { h: "Learning from many examples", p: [
-        "AI image models are trained on huge collections of pictures paired with text descriptions. During training, the model learns the links between words and visual patterns: what \"cat\" tends to look like, what \"sunset\" colours look like, and what \"watercolor\" brush strokes look like.",
-        "The model does not store a gallery to copy from. It learns patterns, in the same way you can draw a house you have never seen exactly, because you know what houses generally look like." ] },
-      { h: "Starting from noise", p: [
-        "Many popular systems use a method called diffusion. The training process adds random noise to pictures step by step until they become static, and the model learns to reverse this, removing noise to recover a clear image.",
-        "To create a new picture, the system starts from pure random noise and removes it step by step, guided by your words, until a picture that matches your description appears. Because the starting noise is random, the same prompt can give different results each time." ] },
-      { h: "How your words guide the result", p: [
-        "A separate part of the system turns your sentence into numbers that capture its meaning. These numbers steer every step of the noise-removal process. This is why specific words matter: \"a red bicycle leaning on a blue door\" gives the model more to work with than \"a bike\".",
-        "The model can also edit existing pictures by starting from your photo instead of pure noise, which is how many photo-editing tools work." ] },
+        "Type \"a cat astronaut floating in space\" and a picture appears seconds later. It feels like magic, but it is a trained mathematical model. Knowing the basic idea helps you write better prompts and know what to expect." ] },
+      { h: "Learning from pairs of pictures and text", p: [
+        "Image models are trained on very large collections of images paired with text descriptions. They learn statistical links between words and visual patterns, such as what \"watercolour\" strokes tend to look like. The model does not keep a gallery to copy from; it keeps learned numbers that describe patterns, the way you can draw a house you have never seen, because you know what houses generally look like." ] },
+      { h: "Starting from noise and cleaning it up", p: [
+        "Most popular systems use diffusion. During training, pictures are gradually covered in random noise until only static remains, and the model learns to reverse the process. IBM's overview describes this as training networks to progressively add noise to samples and then reverse it to generate images.",
+        "To make a new picture, the system starts with random noise and removes it step by step. Because the starting noise is random, the same prompt can give a different result each time." ] },
+      { h: "How your words steer the result", p: [
+        "A text encoder turns your prompt into numbers that guide each cleaning step. The 2022 paper on latent diffusion by Rombach and colleagues, which underlies Stable Diffusion, added cross-attention layers so diffusion models could be conditioned on inputs such as text. It also works in a compressed space rather than on raw pixels, which made high-resolution generation far cheaper.",
+        "Photo editing tools use a related idea: they start from your photo instead of pure noise and change it toward your instruction." ] },
       { h: "Writing better image prompts", p: [
-        "Describe the subject, the setting, the style and the mood. Useful style words include realistic, anime, 3D, watercolor, oil painting or minimal logo. You can add lighting such as golden hour or soft studio light.",
-        "If the first result is not right, change one thing at a time and try again. Short, clear descriptions often work better than very long ones." ] },
-      { h: "Limits to remember", p: [
-        "AI images can contain mistakes: extra fingers, unreadable text, strange details or wrong proportions. They may also reflect biases found in training data. Do not use AI pictures to mislead people, and do not make pictures of real people without their permission.",
-        "Rules about owning and using AI-generated pictures differ between places and services, so check the terms of the tool you use before selling or publishing them. Treat AI as a creative helper, and review its results with your own eyes." ] },
+        "Describe the subject, setting, style, light and mood. Change one thing at a time between tries so you learn what each word does." ],
+        example: {
+          title: "Prompt improved in three steps",
+          text: "1. \"A bike\"\n2. \"A red bicycle leaning against a blue wooden door\"\n3. \"A red bicycle leaning against a blue wooden door, soft morning light, watercolour style, plenty of empty space at the top\"\n\nEach step adds a detail the model would otherwise guess.",
+        } },
+      { h: "Limits and rules to respect", p: [
+        "Generated images can have extra fingers, garbled text or odd proportions, and they can reflect biases in training data. Do not use them to mislead people, and do not make pictures of real people without their permission.",
+        "On ownership: in January 2025 the US Copyright Office concluded that purely AI-generated output is protected only where a human determined sufficient expressive elements, and that prompts alone do not give enough control to make the user the author. Other countries differ, and each service has its own terms, so check both before selling or publishing images. This is general information, not legal advice." ] },
+    ],
+    sources: [
+      { t: "IBM: What are diffusion models?", u: "https://www.ibm.com/think/topics/diffusion-models" },
+      { t: "Rombach et al. (2022), High-Resolution Image Synthesis with Latent Diffusion Models", u: "https://arxiv.org/pdf/2112.10752" },
+      { t: "US Copyright Office: Part 2 of AI report (copyrightability), January 2025", u: "https://copyright.gov/newsnet/2025/1060.html" },
     ],
   },
   {
     slug: "how-to-type-and-write-urdu-online",
     title: "How to Type and Write Urdu on Your Phone and Computer",
-    description: "A practical guide to typing Urdu script, using Roman Urdu, voice typing and translation tools on mobile and desktop.",
+    description: "Step-by-step instructions for adding an Urdu keyboard on Android, iPhone and Windows, plus Roman Urdu, voice typing and tips for checking translations.",
     date: "2026-12-11",
-    minutes: 5,
+    updated: "2026-12-23",
+    minutes: 6,
     sections: [
       { h: "Three ways people write Urdu online", p: [
-        "People write Urdu on the internet in three main ways: Urdu script (اردو), Roman Urdu (Urdu written with English letters, such as \"aap kaise hain\"), and a mix of Urdu and English. Each has its uses. Urdu script is best for formal writing, documents and reading comfort, while Roman Urdu is fast for chatting." ] },
-      { h: "Typing Urdu script on a phone", p: [
-        "On Android and iPhone you can add an Urdu keyboard in your settings under language and keyboard options. Once it is added, switch between English and Urdu using the globe or language key on your keyboard.",
-        "Many people also use keyboards that let you type Roman Urdu and convert it into Urdu script. If you try one, check the privacy rules of the keyboard app, because keyboards can see what you type." ] },
-      { h: "Typing Urdu on a computer", p: [
-        "Windows and macOS both include Urdu keyboard layouts. On Windows, open language settings, add Urdu and choose a keyboard layout. After that, you can switch layouts with the language indicator in the taskbar.",
-        "Remember that Urdu is written from right to left. Good websites and apps handle this automatically, but if text appears in the wrong order, check that the text direction is set to right-to-left." ] },
-      { h: "Using voice typing", p: [
-        "Voice typing can be quicker than typing, and many browsers and phones support Urdu speech recognition. Speak clearly and at a normal speed, and check the text afterwards because names and technical words are often misheard.",
-        "Support depends on your device, browser and the voices installed, so if it does not work, try another browser or update your system." ] },
-      { h: "Translating and checking your writing", p: [
-        "If you know what you want to say in English but not in Urdu, a translation tool or AI assistant can suggest wording. For example, you can ask for a polite Urdu message to a teacher and also ask for the Roman Urdu version.",
-        "Always read the result yourself. Machine translations can sound unnatural or choose a wrong word, especially for formal letters or sensitive topics. Ask a fluent speaker to check anything important." ] },
-      { h: "Tips for clear Urdu writing", p: [
-        "Use short sentences, correct punctuation and the right spelling of common words. When mixing English words into Urdu text, keep the mix consistent so the reader does not get confused.",
-        "Practise a little every day by writing a short message or diary entry in Urdu. Your speed and confidence will grow quickly." ] },
+        "People write Urdu in Urdu script (اردو), in Roman Urdu (Urdu in English letters, like \"aap kaise hain\"), or in a mix with English. Urdu script is best for formal writing and documents. Roman Urdu is quick for chatting but has no fixed spelling, so the same word may be written several ways." ] },
+      { h: "Add an Urdu keyboard on Android", p: [
+        "Google's Gboard help page gives these steps (menu names can vary by phone brand):" ],
+        list: [
+          "Open Settings, then System, then Keyboard, then On-screen keyboard.",
+          "Tap Gboard, then Languages.",
+          "Tap Add keyboard and choose Urdu.",
+          "Pick a layout and tap Done. Switch languages by tapping the globe key or holding the space bar.",
+        ] },
+      { h: "Add an Urdu keyboard on iPhone", p: [
+        "Go to Settings, then General, then Keyboard, then Keyboards, then Add New Keyboard, and choose Urdu. Switch between keyboards with the globe key on the keyboard. These menu names can change slightly between iOS versions." ] },
+      { h: "Type Urdu on a Windows computer", p: [
+        "Microsoft documents that Windows lets you add and remove keyboard layouts in Settings, under Time & language." ],
+        list: [
+          "Open Settings, then Time & language, then Language & region.",
+          "Add Urdu if it is not listed, or open its Options.",
+          "Choose Add a keyboard and pick an Urdu layout.",
+          "Switch layouts with Windows key + Space or the language button in the taskbar.",
+        ] },
+      { h: "A note on phonetic typing", p: [
+        "Windows' built-in Urdu layout is not phonetic, so letters are not placed to match English sounds, according to Microsoft community answers. If you prefer typing Roman letters that turn into Urdu, you need a separate phonetic keyboard. Third-party keyboards can see what you type, so read the app's privacy policy and avoid typing passwords with them.",
+        "Urdu runs right to left. If a line shows in the wrong order, check the text direction setting of the app." ] },
+      { h: "Voice typing and translation", p: [
+        "Voice typing can be faster than typing, but support for Urdu depends on your device, browser and settings, so test it before you rely on it. Speak at a normal pace and re-read the result, because names and technical words are often misheard.",
+        "AI tools can translate or draft Urdu messages, for example a polite message to a teacher, and can give the Roman Urdu version too. Machine translation can choose unnatural words, especially in formal letters, so ask a fluent speaker to check anything important." ],
+        example: {
+          title: "Prompt for a polite message",
+          text: "\"Write a short, respectful message in Urdu to my teacher asking for one more day to submit my assignment because I was ill. Then give the Roman Urdu version.\"",
+        } },
+      { h: "Habits for clear Urdu writing", p: [
+        "Use short sentences and correct punctuation. When you mix English words into Urdu text, keep the mixing consistent. Write one short diary entry in Urdu a day and your speed and confidence will improve quickly." ] },
+    ],
+    sources: [
+      { t: "Google Gboard Help: Type in a different language", u: "https://support.google.com/gboard/answer/7068494" },
+      { t: "Microsoft Support: Manage language and keyboard/input layout settings in Windows", u: "https://support.microsoft.com/en-us/help/4496404" },
+      { t: "Microsoft Community: Urdu phonetic keyboard in Windows 10 not available", u: "https://answers.microsoft.com/en-us/windows/forum/all/urdu-phonetic-keyboard-in-windows-10-not-available/b205da6b-27e5-4405-9957-bd08833e4e03" },
+      { t: "AARP: Changing keyboards on iPhone and Android", u: "https://www.aarp.org/personal-technology/tech-guru-phone-keyboards/" },
     ],
   },
 ];
