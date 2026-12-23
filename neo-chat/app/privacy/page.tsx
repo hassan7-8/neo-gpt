@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="22 December 2026">
+    <LegalShell title="Privacy Policy" updated="23 December 2026">
       <p>
         This policy explains what information Cheap Mind AI (&quot;we&quot;, &quot;us&quot;) handles when you use
         https://dark-synapse.vercel.app and how we protect it. Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap
@@ -23,10 +23,11 @@ export default function PrivacyPage() {
       <ul className="list-disc space-y-2 pl-6">
         <li><b>Account details.</b> If you sign up, we receive your email address and, if you use Google or X to log in, your name and profile picture from that service. Passwords are handled by our login provider, Supabase, and are never visible to us.</li>
         <li><b>Profile and settings.</b> Things you choose to add, such as a display name, photo, AI preferences, theme and sound settings.</li>
-        <li><b>Your messages.</b> What you type into the chat is sent to our AI provider (Pollinations) to create a reply. If you are logged in, chats you save are stored in your account so you can open them again. You can delete saved chats at any time.</li>
+        <li><b>Your messages.</b> What you type into the chat is sent to our AI provider (Pollinations) to create a reply. If you are logged in, chats you save are stored in your account so you can open them again. You can delete saved chats at any time. We cannot control how Pollinations handles text after it receives it, so please read its privacy policy and do not send anything you need to keep private.</li>
+        <li><b>Guests.</b> If you use the chat without an account, your IP address is held briefly in our server&apos;s memory to count free messages. It is not saved to a database, and guest chats are not saved to an account.</li>
         <li><b>Photos you upload.</b> Photos for editing are stored temporarily to make your edit and are then deleted. Profile pictures stay until you remove them.</li>
         <li><b>Approximate location.</b> To show local weather, your approximate city is worked out from your internet connection by our hosting provider. We do not ask for GPS, and we do not store it.</li>
-        <li><b>Technical data.</b> Our hosting provider (Vercel) may log basic technical data such as IP address, browser type and pages visited, for security and to keep the site running.</li>
+        <li><b>Technical data.</b> Our hosting provider (Vercel) may log basic technical data such as IP address, browser type and pages visited, for security and to keep the site running. Those logs are kept by Vercel for a limited period set by its own settings and plan.</li>
         <li><b>Messages to us.</b> If you email us, we keep your message and address so that we can reply.</li>
       </ul>
 
@@ -34,7 +35,7 @@ export default function PrivacyPage() {
       <ul className="list-disc space-y-2 pl-6">
         <li>To provide the chat, image and photo-editing features and to remember your settings and saved chats.</li>
         <li>To keep the website secure, prevent abuse and fix problems.</li>
-        <li>To understand how the site is used and to improve it.</li>
+        <li>To find and fix problems and improve the site, using the technical logs described above. We do not currently run our own analytics or tracking tools.</li>
         <li>To show advertising that helps keep the service free.</li>
       </ul>
       <p>We do not sell your personal information.</p>
@@ -63,8 +64,7 @@ export default function PrivacyPage() {
       <H>Technologies that collect information</H>
       <p>
         Like most websites, we and our partners may use cookies, web beacons (small invisible images), local storage,
-        IP addresses and similar identifiers. They are used to keep you logged in, remember settings, measure how the
-        site is used, keep it secure, and, where ads are shown, to deliver and measure advertising. Advertising
+        IP addresses and similar identifiers. They are used to keep you logged in, remember settings, keep it secure, and, where ads are shown, to deliver and measure advertising. Advertising
         partners such as Google may place and read their own cookies in your browser. We do not control those cookies,
         and their use is covered by the partner&apos;s own privacy policy. You can block or delete cookies in your
         browser settings.
