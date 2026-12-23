@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of Use" updated="6 December 2026">
+    <LegalShell title="Terms of Use" updated="23 December 2026">
       <p>
         By using Cheap Mind AI you agree to these terms. If you do not agree, please do not use the website.
         Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap Mind organization.
@@ -55,6 +55,14 @@ export default function TermsPage() {
       <p>
         You are responsible for keeping your login safe and for what happens in your account. You must give accurate
         information. If you are under 18, you must have a parent or guardian&apos;s permission.
+      </p>
+
+      <H>Limits, availability and ending access</H>
+      <p>
+        Guests can send a limited number of free messages per hour, and accounts may also have limits. The website may
+        be slow, change or be unavailable at times, for example during maintenance or when an outside service we rely
+        on has problems. We may suspend or close an account that breaks these terms or abuses the service, and you can
+        stop using the service or ask us to delete your account at any time.
       </p>
 
       <H>Our property</H>

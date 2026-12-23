@@ -1,25 +1,17 @@
-This is the [assistant-ui](https://github.com/Yonom/assistant-ui) starter project.
+# Cheap Mind AI
 
-## Getting Started
+Cheap Mind AI is a free AI chat assistant, image generator and photo editor (English and Urdu), with a library of
+practical guides. Live site: https://dark-synapse.vercel.app
 
-First, add your OpenAI API key to `.env.local` file:
+Built with Next.js, React, Tailwind, assistant-ui, the Vercel AI SDK, Pollinations (AI text and images) and Supabase
+(login, saved chats, storage). Owned by MUHAMMAD.HASSAN of the Cheap Mind organization. All rights reserved; see the
+LICENSE file.
 
-```
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-```
-
-Then, run the development server:
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` (if present) or set the Supabase variables described in `SETUP-LOGIN.md` to enable login.

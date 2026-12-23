@@ -94,7 +94,7 @@ export default async function Home() {
               Intelligence, <span className="gold-text italic">refined.</span>
             </h1>
             <p className="anim-slideup text-cream/70 mx-auto mt-6 max-w-[46ch] text-pretty text-lg leading-8" style={{ animationDelay: "160ms" }}>
-              Chat with a fast, elegant AI and turn your ideas into pictures with Nano Image, all in one calm screen.
+              Cheap Mind AI is a free AI assistant. Ask questions in English or Urdu, create pictures with Nano Image, edit photos, and read our practical study and writing guides.
             </p>
             <div className="anim-slideup mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
               <Link href="/auth" className="press lift bg-mint text-ink rounded-2xl px-7 py-3.5 text-base font-semibold">
@@ -118,6 +118,22 @@ export default async function Home() {
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <main>
+          <section aria-labelledby="what" className="pt-16">
+            <h2 id="what" className="font-display text-center text-3xl font-semibold">What is Cheap Mind AI?</h2>
+            <div className="text-ink/75 mx-auto mt-5 max-w-3xl space-y-4 text-center text-base leading-7">
+              <p>
+                Cheap Mind AI is a website with two parts: a free AI chat assistant that also makes and edits pictures,
+                and a growing library of <Link href="/guides" className="text-gold-deep font-semibold underline underline-offset-4">free guides</Link> on
+                studying, writing CVs and emails, learning English, typing Urdu and using AI safely.
+              </p>
+              <p>
+                It is built for students, job seekers and anyone who wants quick help with writing, ideas and learning,
+                in English or Urdu. Its replies come from third-party AI services and can be wrong, so check anything
+                important. You can read <Link href="/about" className="text-gold-deep font-semibold underline underline-offset-4">who runs the site</Link> or{" "}
+                <Link href="/contact" className="text-gold-deep font-semibold underline underline-offset-4">contact us</Link> at any time.
+              </p>
+            </div>
+          </section>
           <Reveal><section aria-labelledby="features" className="py-16">
             <p className="text-gold-deep mb-3 text-center text-xs font-semibold uppercase tracking-[0.25em]">Features</p>
             <h2 id="features" className="font-display text-center text-4xl font-semibold">What you can do</h2>
