@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type FC } from "react";
+import { useCallback, useEffect, useRef, useState, type FC } from "react";
+import { useAutoClear } from "@/lib/use-auto-clear";
 import { useComposerRuntime, useMessage } from "@assistant-ui/react";
 import { MicIcon, Volume2Icon, SquareIcon } from "lucide-react";
 
@@ -19,7 +20,6 @@ type RecCtor = new () => SpeechRec;
 const LANGS = [
   { code: "en-US", label: "EN", name: "English" },
   { code: "ur-PK", label: "اردو", name: "Urdu" },
-  { code: "hi-IN", label: "हिं", name: "Hindi (also understands spoken Urdu)" },
 ] as const;
 
 const ERRORS: Record<string, string> = {
@@ -28,7 +28,7 @@ const ERRORS: Record<string, string> = {
   "no-speech": "I didn't hear anything. Tap the mic and speak again.",
   "audio-capture": "No microphone was found on this device.",
   network: "Voice typing needs an internet connection. Check it and try again.",
-  "language-not-supported": "This browser can't do voice typing in that language. Try Chrome, or switch the language button.",
+  "language-not-supported": "Voice typing in this language isn't available in this browser. Try Chrome on a computer or Android, or type in Urdu or Roman Urdu.",
 };
 
 /** Speak instead of typing. Works in browsers that support speech recognition (Chrome, Edge, Android). */
@@ -39,6 +39,8 @@ export const MicButton: FC = () => {
   const [lang, setLang] = useState<(typeof LANGS)[number]["code"]>("en-US");
   const [problem, setProblem] = useState("");
   const rec = useRef<SpeechRec | null>(null);
+  const clearProblem = useCallback(() => setProblem(""), []);
+  useAutoClear(problem, clearProblem, 6000);
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
@@ -48,28 +50,51 @@ export const MicButton: FC = () => {
 
   if (!supported) return null;
 
-  function toggle() {
-    if (listening) return rec.current?.stop();
-    setProblem("");
+  function begin(code: string, retried: boolean) {
     const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
     const Ctor = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as RecCtor;
     const r = new Ctor();
-    r.lang = lang;
+    r.lang = code;
     r.interimResults = false;
     r.continuous = false;
     const base = composer.getState().text;
+    let gotText = false;
     r.onresult = (e) => {
       const text = Array.from(e.results).map((x) => x[0].transcript).join(" ").trim();
+      if (!text) return;
+      gotText = true;
       composer.setText(base ? `${base} ${text}` : text);
     };
     r.onend = () => setListening(false);
     r.onerror = (e) => {
+      const err = e.error ?? "";
+      if (err === "aborted") return setListening(false); // we stopped it ourselves: not a problem
+      // Some browsers only know the Urdu (India) voice model: try it once before giving up.
+      if (code === "ur-PK" && !retried && !gotText && (err === "language-not-supported" || err === "service-not-allowed")) {
+        try {
+          begin("ur-IN", true);
+          return;
+        } catch {
+          /* fall through to the message below */
+        }
+      }
       setListening(false);
-      setProblem(ERRORS[e.error ?? ""] ?? "Voice typing didn't work. Please try again.");
+      setProblem(ERRORS[err] ?? "Voice typing didn't work. Please try again, or type your message.");
     };
     rec.current = r;
     setListening(true);
     r.start();
+  }
+
+  function toggle() {
+    if (listening) return rec.current?.stop();
+    setProblem("");
+    try {
+      begin(lang, false);
+    } catch {
+      setListening(false);
+      setProblem("Voice typing couldn't start. Wait a moment and tap the mic again.");
+    }
   }
 
   const next = () => {

@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="23 December 2026">
+    <LegalShell title="Privacy Policy" updated="24 December 2026">
       <p>
         This policy explains what information Cheap Mind AI (&quot;we&quot;, &quot;us&quot;) handles when you use
         https://dark-synapse.vercel.app and how we protect it. Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap
@@ -27,6 +27,7 @@ export default function PrivacyPage() {
         <li><b>Guests.</b> If you use the chat without an account, your IP address is held briefly in our server&apos;s memory to count free messages. It is not saved to a database, and guest chats are not saved to an account.</li>
         <li><b>Photos you upload.</b> Photos for editing are stored temporarily to make your edit and are then deleted. Profile pictures stay until you remove them.</li>
         <li><b>Approximate location.</b> To show local weather, your approximate city is worked out from your internet connection by our hosting provider. We do not ask for GPS, and we do not store it.</li>
+        <li><b>Hidden marks.</b> Pictures and chat text made here may carry an invisible mark showing they came from Cheap Mind AI. It is the same for everyone and contains no information about you.</li>
         <li><b>Technical data.</b> Our hosting provider (Vercel) may log basic technical data such as IP address, browser type and pages visited, for security and to keep the site running. Those logs are kept by Vercel for a limited period set by its own settings and plan.</li>
         <li><b>Messages to us.</b> If you email us, we keep your message and address so that we can reply.</li>
       </ul>

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { DownloadIcon, ImageIcon, RefreshCwIcon } from "lucide-react";
 import { deleteEditPhotos } from "@/lib/upload-photo";
-import { stampImage } from "@/lib/watermark";
 
 const STATUS_STEPS = [
   { after: 0, text: "Creating your image…" },
@@ -40,20 +39,16 @@ export function GeneratedImage({ src, alt }: { src: string; alt: string }) {
   return (
     <span className="my-3 block w-full max-w-sm">
       <span className={`bg-muted ring-ink/10 relative block w-full overflow-hidden rounded-2xl ring-1 ${isEdit && status === "done" ? "" : "aspect-square"}`}>
-        {/* Loader: keeps downloading in the background, never shown. The stamped copy is shown instead. */}
+        {/* Loader: downloads the picture in the background; it is shown once it has fully arrived. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={url}
           src={url}
           alt=""
           aria-hidden
-          onLoad={async (e) => {
-            const img = e.currentTarget;
-            try {
-              setShown(await stampImage(img));
-            } catch {
-              setShown(img.src);
-            }
+          onLoad={(e) => {
+            // The server already added our invisible mark, so show the picture as it arrived.
+            setShown(e.currentTarget.src);
             setStatus("done");
           }}
           onError={() => setStatus("error")}

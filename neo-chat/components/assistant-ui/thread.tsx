@@ -2,6 +2,7 @@ import {
   ActionBarPrimitive,
   BranchPickerPrimitive,
   ComposerPrimitive,
+  ErrorPrimitive,
   MessagePrimitive,
   useMessage,
   ThreadPrimitive,
@@ -45,7 +46,7 @@ export const Thread: FC = () => {
           style={{ animationDelay: "2s" }}
         />
       </div>
-      <ThreadPrimitive.Viewport className="scroll-thin relative flex h-full flex-col items-center overflow-y-scroll scroll-smooth bg-transparent px-4 pt-8">
+      <ThreadPrimitive.Viewport className="scroll-thin relative flex h-full flex-col items-center overflow-y-auto scroll-smooth bg-transparent px-4 pt-3">
         <ThreadWelcome />
 
         <ThreadPrimitive.Messages
@@ -86,14 +87,14 @@ const ThreadScrollToBottom: FC = () => {
 const ThreadWelcome: FC = () => {
   return (
     <ThreadPrimitive.Empty>
-      <div className="flex w-full max-w-[var(--thread-max-width)] flex-grow flex-col pb-4">
+      <div className="flex w-full max-w-[var(--thread-max-width)] flex-grow flex-col justify-center pb-2">
         <div className="anim-slideup flex w-full flex-grow flex-col items-center justify-center text-center">
-          <div className="relative mb-2 h-44 w-full max-w-xs sm:h-52">
+          <div className="relative mb-1 h-[clamp(6rem,20vh,11rem)] w-full max-w-xs">
             <div aria-hidden className="hero-glow absolute inset-4 rounded-full" />
             <Hero3DLoader interactive />
           </div>
-          <h1 className="font-display text-3xl font-semibold sm:text-4xl">What&apos;s on your mind?</h1>
-          <p className="text-muted-foreground mt-3 max-w-[42ch] text-pretty text-sm">
+          <h1 className="font-display text-2xl font-semibold sm:text-4xl">What&apos;s on your mind?</h1>
+          <p className="text-muted-foreground mt-2 max-w-[42ch] text-pretty text-sm">
             Ask me anything, or tap <span className="bg-ink/5 rounded-md px-1.5 py-0.5 font-semibold">Nano Image</span>{" "}
             and describe a picture to create it.
           </p>
@@ -117,8 +118,8 @@ const SUGGESTIONS = [
 const PersonaPicker: FC = () => {
   const { persona, setPersona } = useNanoImage();
   return (
-    <div className="mt-6 w-full">
-      <p className="text-muted-foreground mb-2 text-center text-xs font-semibold uppercase tracking-wide">Choose a helper</p>
+    <div className="mt-3 w-full">
+      <p className="text-muted-foreground mb-1.5 text-center text-xs font-semibold uppercase tracking-wide">Choose a helper</p>
       <div className="flex flex-wrap justify-center gap-2">
         {PERSONAS.map((p) => (
           <button
@@ -140,11 +141,11 @@ const PersonaPicker: FC = () => {
 
 const ThreadWelcomeSuggestions: FC = () => {
   return (
-    <div className="mt-7 grid w-full gap-2 sm:grid-cols-2">
+    <div className="mt-3 grid w-full gap-2 sm:grid-cols-2">
       {SUGGESTIONS.map((prompt, i) => (
         <ThreadPrimitive.Suggestion
           key={prompt}
-          className="anim-slideup press lift bg-paper/90 ring-ink/5 flex flex-col items-start justify-center rounded-2xl px-4 py-3 text-left ring-1 backdrop-blur"
+          className={`anim-slideup press lift bg-paper/90 ring-ink/5 flex-col items-start justify-center rounded-2xl px-4 py-2 text-left ring-1 backdrop-blur ${i >= 4 ? "hidden [@media(min-height:860px)]:flex" : "flex"}`}
           style={{ animationDelay: `${80 * i}ms` }}
           prompt={prompt}
           method="replace"
@@ -298,7 +299,7 @@ const UserActionBar: FC = () => {
 
 const EditComposer: FC = () => {
   return (
-    <ComposerPrimitive.Root className="bg-paper ring-ink/5 my-4 flex w-full max-w-[var(--thread-max-width)] flex-col gap-2 rounded-2xl ring-1">
+    <ComposerPrimitive.Root className="bg-paper ring-ink/5 my-2 flex w-full max-w-[var(--thread-max-width)] flex-col gap-2 rounded-2xl ring-1">
       <ComposerPrimitive.Input className="text-foreground flex h-8 w-full resize-none bg-transparent p-4 pb-0 outline-none" />
 
       <div className="mx-3 mb-3 flex items-center justify-center gap-2 self-end">
@@ -321,6 +322,12 @@ const AssistantMessage: FC = () => {
           <MessagePrimitive.Content
             components={{ Text: MarkdownText, tools: { Fallback: ToolFallback } }}
           />
+          {/* If the connection fails, say so instead of leaving an empty bubble. */}
+          <MessagePrimitive.Error>
+            <ErrorPrimitive.Root className="text-ink/80 mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm ring-1 ring-red-200">
+              Sorry, the reply could not reach you. Please check your internet and press the retry button below the message, or send it again.
+            </ErrorPrimitive.Root>
+          </MessagePrimitive.Error>
         </div>
       </div>
 

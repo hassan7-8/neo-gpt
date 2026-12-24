@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type FC } from "react";
+import { useCallback, useRef, useState, type FC } from "react";
+import { useAutoClear } from "@/lib/use-auto-clear";
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
 import { useComposerRuntime } from "@assistant-ui/react";
 import { MAX_EDIT_PHOTOS, PHOTO_TOOLS, useNanoImage } from "@/lib/nano-image";
@@ -12,6 +13,8 @@ export const PhotoAttachButton: FC = () => {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const clearError = useCallback(() => setError(""), []);
+  useAutoClear(error, clearError, 5000);
   const full = photos.length >= MAX_EDIT_PHOTOS;
 
   async function onFiles(files: FileList | null) {

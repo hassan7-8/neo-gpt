@@ -1,5 +1,6 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { createDataStreamResponse, streamText } from "ai";
+import { TextMarker } from "@/lib/text-mark";
 import { getAuth } from "@/lib/supabase/get-user";
 import { guestLimited, GUEST_MESSAGE_LIMIT } from "@/lib/guest-limit";
 import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
@@ -62,6 +63,36 @@ function messageText(message: ChatMessage | undefined): string {
 // analysis, long prompts) go to the more accurate balanced model.
 const HARD_QUESTION =
   /```|\b(code|debug|error|bug|function|algorithm|prove|calculate|solve|equation|math|derive|analy[sz]e|compare|essay|explain why|step[- ]by[- ]step|translate|summari[sz]e|who|when|where|how many|how much|what is|define|history|capital|population|year|date|fact)\b/i;
+
+/** What went wrong, in words a visitor can act on, plus a short code to quote when asking for help. */
+function explainFailure(status: number | undefined, text: string): string {
+  const code = status ? ` (code ${status})` : "";
+  if (status === 429 || /rate|too many/.test(text)) return "The AI service is busy right now (too many requests). Please wait a few seconds and send again.";
+  if (status === 401 || status === 403) return `The AI service is not accepting requests right now${code}. Please try again later.`;
+  if (status === 402) return `The AI service has reached its usage limit for now${code}. Please try again later.`;
+  if (status === 404 || status === 400) return `The AI model is being updated${code}. Please try again in a minute.`;
+  if (status && status >= 500) return `The AI service had a problem${code}. Please send your message again.`;
+  return "The AI didn't answer this time. Please send your message again.";
+}
+
+/** If our usual models stop working (renamed or removed), ask the service which text models exist now. */
+async function discoverModels(tried: string[]): Promise<string[]> {
+  try {
+    const res = await fetch("https://gen.pollinations.ai/v1/models", {
+      headers: { Authorization: `Bearer ${process.env.POLLINATIONS_API_KEY ?? ""}` },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return [];
+    const json = (await res.json()) as { data?: { id?: string }[] } | { id?: string }[];
+    const list = Array.isArray(json) ? json : (json.data ?? []);
+    return list
+      .map((m) => m.id ?? "")
+      .filter((id) => id && !tried.includes(id) && !/image|flux|kontext|nano|video|audio|tts|whisper|embed|turbo-img|seedream/i.test(id))
+      .slice(0, 2);
+  } catch {
+    return [];
+  }
+}
 
 function modelOrder(lastUserText: string): string[] {
   const hard = lastUserText.length > 180 || HARD_QUESTION.test(lastUserText);
@@ -129,7 +160,7 @@ function textResponse(text: string) {
   });
 }
 
-export async function POST(req: Request) {
+async function handle(req: Request) {
   const { configured, signedIn, meta } = await getAuth();
   const guest = configured && !signedIn;
   const { messages } = await req.json();
@@ -186,7 +217,14 @@ export async function POST(req: Request) {
     execute: async (dataStream) => {
       let sent = false;
       let lastError = "";
-      for (const name of modelOrder(messageText(last))) {
+      let lastStatus: number | undefined;
+      const marker = new TextMarker();
+      const queue = modelOrder(messageText(last));
+      const tried: string[] = [];
+      let discovered = false;
+      while (queue.length > 0) {
+        const name = queue.shift() as string;
+        tried.push(name);
         try {
           const result = streamText({
             model: pollinations.chat(name),
@@ -195,33 +233,47 @@ export async function POST(req: Request) {
             maxTokens: 900,
             temperature: 0.3, // lower = fewer invented details
             maxRetries: 1,
+            onError: ({ error }) => {
+              const e = error as { statusCode?: number; message?: unknown };
+              lastStatus = e?.statusCode ?? lastStatus;
+              lastError = String(e?.message ?? error).toLowerCase();
+              console.error(`chat stream error (${name}):`, error);
+            },
           });
           for await (const chunk of result.textStream) {
             if (!chunk) continue;
             sent = true;
-            dataStream.write(`0:${JSON.stringify(chunk)}\n`);
+            dataStream.write(`0:${JSON.stringify(marker.push(chunk))}\n`);
           }
           if (sent) break;
           lastError = "empty";
         } catch (error) {
           console.error(`chat error (${name}):`, error);
+          lastStatus = (error as { statusCode?: number })?.statusCode ?? lastStatus;
           lastError = String((error as { message?: unknown })?.message ?? error).toLowerCase();
           if (sent) break; // part of the answer already reached the person
         }
+        if (!sent && queue.length === 0 && !discovered) {
+          discovered = true;
+          queue.push(...(await discoverModels(tried)));
+        }
       }
       if (!sent) {
-        const busy = lastError.includes("rate") || lastError.includes("too many") || lastError.includes("429");
-        dataStream.write(
-          `0:${JSON.stringify(
-            busy
-              ? "The AI service is busy right now (too many requests). Please wait a few seconds and send again."
-              : "The AI didn't answer this time. Please send your message again.",
-          )}\n`,
-        );
+        dataStream.write(`0:${JSON.stringify(explainFailure(lastStatus, lastError))}\n`);
       }
       dataStream.write(`e:${JSON.stringify({ finishReason: "stop", usage, isContinued: false })}\n`);
       dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage })}\n`);
     },
     onError: () => "The AI didn't answer this time. Please send your message again.",
   });
+}
+
+export async function POST(req: Request) {
+  try {
+    return await handle(req);
+  } catch (error) {
+    console.error("chat route crashed:", error);
+    // Never leave a blank bubble: always answer with a readable message.
+    return textResponse("Something went wrong on our side. Please send your message again in a moment.");
+  }
 }
