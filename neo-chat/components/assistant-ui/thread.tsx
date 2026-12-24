@@ -325,7 +325,8 @@ const AssistantMessage: FC = () => {
           {/* If the connection fails, say so instead of leaving an empty bubble. */}
           <MessagePrimitive.Error>
             <ErrorPrimitive.Root className="text-ink/80 mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm ring-1 ring-red-200">
-              Sorry, the reply could not reach you. Please check your internet and press the retry button below the message, or send it again.
+              Sorry, the reply could not reach you. Please press the retry button below the message, or send it again.
+              <ErrorPrimitive.Message className="text-ink/50 mt-1 block break-words text-xs" />
             </ErrorPrimitive.Root>
           </MessagePrimitive.Error>
         </div>
