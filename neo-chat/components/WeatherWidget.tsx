@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import { look } from "@/lib/weather";
 import { useWeather } from "./useWeather";
-import { WeatherFX, type FxKind } from "./WeatherFX";
+import dynamic from "next/dynamic";
+import { useIdle } from "@/lib/use-idle";
+import type { FxKind } from "./WeatherFX";
+
+const WeatherFX = dynamic(() => import("./WeatherFX").then((m) => m.WeatherFX), { ssr: false });
 
 type Mode = "off" | "live" | "rain" | "snow";
 const MODES: { id: Mode; label: string }[] = [
@@ -16,6 +20,11 @@ const KEY = "cm-weather-fx";
 
 /** A small weather tab on the right edge of every page. Click it to open the forecast. */
 export function WeatherWidget() {
+  const idle = useIdle(2500);
+  return idle ? <WeatherTab /> : null; // load the forecast after the page is ready
+}
+
+function WeatherTab() {
   const w = useWeather();
   const [open, setOpen] = useState(false);
   const [mode, setModeState] = useState<Mode>("off");

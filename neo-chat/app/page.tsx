@@ -12,7 +12,8 @@ import { MainNav } from "@/components/MainNav";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { DemoChat } from "@/components/DemoChat";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { getUser } from "@/lib/supabase/get-user";
+import { cookies } from "next/headers";
+import { getAuth } from "@/lib/supabase/get-user";
 
 const FEATURES = [
   { n: "01", title: "Fast answers", text: "Ask anything and get a clear, concise reply in seconds: writing, ideas, study, plans and code." },
@@ -54,9 +55,11 @@ const JSON_LD = {
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ home?: string }> }) {
   const { home } = await searchParams;
-  const { configured, user } = await getUser();
+  // Only people who hold a login cookie need a session check (it is local, no waiting on Supabase).
+  const hasLoginCookie = (await cookies()).getAll().some((c) => c.name.startsWith("sb-"));
+  const { configured, signedIn } = hasLoginCookie ? await getAuth() : { configured: true, signedIn: false };
   // Signed-in people go straight to the chat, unless they came here on purpose with the Home button.
-  if (configured && user && !home) redirect("/chat");
+  if (configured && signedIn && !home) redirect("/chat");
 
   return (
     <div className="bg-cream text-ink min-h-screen">
