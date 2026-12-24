@@ -44,6 +44,7 @@ export async function GET(req: Request) {
   try {
     const upstream = await fetch(url, {
       headers: { Authorization: `Bearer ${process.env.POLLINATIONS_API_KEY}` },
+      signal: AbortSignal.timeout(50000),
     });
     if (!upstream.ok || !upstream.body) {
       const detail = await upstream.text().catch(() => "");

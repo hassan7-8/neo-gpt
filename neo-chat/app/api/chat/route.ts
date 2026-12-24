@@ -10,7 +10,7 @@ export const runtime = "edge";
 export const maxDuration = 30;
 
 const pollinations = createOpenAI({
-  baseURL: "https://gen.pollinations.ai/v1",
+  baseURL: process.env.POLLINATIONS_BASE_URL ?? "https://gen.pollinations.ai/v1",
   apiKey: process.env.POLLINATIONS_API_KEY,
   compatibility: "compatible",
 });
@@ -65,8 +65,9 @@ const HARD_QUESTION =
   /```|\b(code|debug|error|bug|function|algorithm|prove|calculate|solve|equation|math|derive|analy[sz]e|compare|essay|explain why|step[- ]by[- ]step|translate|summari[sz]e|who|when|where|how many|how much|what is|define|history|capital|population|year|date|fact)\b/i;
 
 /** What went wrong, in words a visitor can act on, plus a short code to quote when asking for help. */
-function explainFailure(status: number | undefined, text: string): string {
+function explainFailure(status: number | undefined, text: string, timedOut = false): string {
   const code = status ? ` (code ${status})` : "";
+  if (timedOut && !status) return "The AI is taking too long to answer right now. Please try again in a moment.";
   if (status === 429 || /rate|too many/.test(text)) return "The AI service is busy right now (too many requests). Please wait a few seconds and send again.";
   if (status === 401 || status === 403) return `The AI service is not accepting requests right now${code}. Please try again later.`;
   if (status === 402) return `The AI service has reached its usage limit for now${code}. Please try again later.`;
@@ -78,7 +79,7 @@ function explainFailure(status: number | undefined, text: string): string {
 /** If our usual models stop working (renamed or removed), ask the service which text models exist now. */
 async function discoverModels(tried: string[]): Promise<string[]> {
   try {
-    const res = await fetch("https://gen.pollinations.ai/v1/models", {
+    const res = await fetch(`${process.env.POLLINATIONS_BASE_URL ?? "https://gen.pollinations.ai/v1"}/models`, {
       headers: { Authorization: `Bearer ${process.env.POLLINATIONS_API_KEY ?? ""}` },
       signal: AbortSignal.timeout(4000),
     });
@@ -222,9 +223,21 @@ async function handle(req: Request) {
       const queue = modelOrder(messageText(last));
       const tried: string[] = [];
       let discovered = false;
+      let timedOut = false;
+      const started = Date.now();
       while (queue.length > 0) {
+        // A model that never answers must not freeze the chat until the host kills the request:
+        // give each model a few seconds to start, and stop trying new ones near the deadline.
+        const left = 24000 - (Date.now() - started);
+        if (left < 3000) {
+          timedOut = true;
+          break;
+        }
         const name = queue.shift() as string;
         tried.push(name);
+        const controller = new AbortController();
+        let timer = setTimeout(() => controller.abort(), Math.min(tried.length === 1 ? 14000 : 8000, left));
+        let gotFirst = false;
         try {
           const result = streamText({
             model: pollinations.chat(name),
@@ -232,7 +245,8 @@ async function handle(req: Request) {
             messages: recent,
             maxTokens: 900,
             temperature: 0.3, // lower = fewer invented details
-            maxRetries: 1,
+            maxRetries: 0,
+            abortSignal: controller.signal,
             onError: ({ error }) => {
               const e = error as { statusCode?: number; message?: unknown };
               lastStatus = e?.statusCode ?? lastStatus;
@@ -242,6 +256,11 @@ async function handle(req: Request) {
           });
           for await (const chunk of result.textStream) {
             if (!chunk) continue;
+            if (!gotFirst) {
+              gotFirst = true;
+              clearTimeout(timer);
+              timer = setTimeout(() => controller.abort(), 60000); // once it is talking, allow a long answer
+            }
             sent = true;
             dataStream.write(`0:${JSON.stringify(marker.push(chunk))}\n`);
           }
@@ -251,7 +270,10 @@ async function handle(req: Request) {
           console.error(`chat error (${name}):`, error);
           lastStatus = (error as { statusCode?: number })?.statusCode ?? lastStatus;
           lastError = String((error as { message?: unknown })?.message ?? error).toLowerCase();
+          if (!gotFirst && controller.signal.aborted) timedOut = true;
           if (sent) break; // part of the answer already reached the person
+        } finally {
+          clearTimeout(timer);
         }
         if (!sent && queue.length === 0 && !discovered) {
           discovered = true;
@@ -259,7 +281,7 @@ async function handle(req: Request) {
         }
       }
       if (!sent) {
-        dataStream.write(`0:${JSON.stringify(explainFailure(lastStatus, lastError))}\n`);
+        dataStream.write(`0:${JSON.stringify(explainFailure(lastStatus, lastError, timedOut))}\n`);
       }
       dataStream.write(`e:${JSON.stringify({ finishReason: "stop", usage, isContinued: false })}\n`);
       dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage })}\n`);
