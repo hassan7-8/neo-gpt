@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of Use" updated="23 December 2026">
+    <LegalShell title="Terms of Use" updated="24 December 2026">
       <p>
         By using Cheap Mind AI you agree to these terms. If you do not agree, please do not use the website.
         Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap Mind organization.
@@ -63,6 +63,15 @@ export default function TermsPage() {
         be slow, change or be unavailable at times, for example during maintenance or when an outside service we rely
         on has problems. We may suspend or close an account that breaks these terms or abuses the service, and you can
         stop using the service or ask us to delete your account at any time.
+      </p>
+
+      <H>Invisible marks on AI output</H>
+      <p>
+        Pictures and chat text made by Cheap Mind AI may carry a small hidden mark that people cannot see. It shows
+        that the content came from this website, it is the same for every user, and it holds no personal
+        information. You can check for it on our <a href="/verify" className="text-gold-deep underline underline-offset-4">Verify page</a>.
+        Please do not try to remove the mark in order to pass AI-made content off as human-made or to hide where it
+        came from.
       </p>
 
       <H>Our property</H>

@@ -17,8 +17,8 @@ export async function getUser() {
  */
 export async function getAuth() {
   if (!authConfigured) return { configured: false as const, signedIn: false, meta: {} as Record<string, unknown> };
-  const supabase = await createClient();
   try {
+    const supabase = await createClient();
     const { data } = await supabase.auth.getClaims();
     const meta = (data?.claims?.user_metadata ?? {}) as Record<string, unknown>;
     return { configured: true as const, signedIn: Boolean(data?.claims?.sub), meta };

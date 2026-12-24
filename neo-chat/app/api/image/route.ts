@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/supabase/get-user";
+import { markImage } from "@/lib/watermark";
 import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
 export const maxDuration = 60;
 
@@ -43,9 +44,11 @@ export async function GET(req: Request) {
       );
     }
 
-    return new Response(upstream.body, {
+    // Add the invisible Cheap Mind AI mark before the picture leaves our server.
+    const marked = await markImage(Buffer.from(await upstream.arrayBuffer()));
+    return new Response(new Uint8Array(marked.data), {
       headers: {
-        "Content-Type": upstream.headers.get("content-type") ?? "image/jpeg",
+        "Content-Type": marked.type,
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     });

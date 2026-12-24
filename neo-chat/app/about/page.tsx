@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const FACTS = [
   ["Owner & website builder", "MUHAMMAD.HASSAN"],
-  ["AI models", "Replies are written by third-party AI services, not trained by the owner"],
+  ["AI replies", "Written by AI models, so please double-check important facts"],
   ["Organization", "Cheap Mind organization"],
   ["What it does", "Fast answers and picture creation with Nano Image"],
   ["Contact", CONTACT_EMAIL],
@@ -82,8 +82,8 @@ export default function AboutPage() {
             </p>
             <h2 className="font-display pt-4 text-3xl font-semibold">How the AI part works</h2>
             <p>
-              The replies and pictures are produced by third-party AI services. The owner built the website, the
-              design and the features around them, but did not train those AI models. AI can make mistakes, so
+              The replies and pictures are produced by AI models. The owner built the website, the design and the
+              features around them. AI can make mistakes, so
               please check important facts, and do not rely on it for medical, legal or financial decisions.
             </p>
             <h2 className="font-display pt-4 text-3xl font-semibold">Our written guides</h2>

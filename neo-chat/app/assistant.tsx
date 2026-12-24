@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeftIcon } from "lucide-react";
 import { useRef } from "react";
 import { AssistantRuntimeProvider } from "@assistant-ui/react";
 import { useChatRuntime } from "@assistant-ui/react-ai-sdk";
@@ -55,6 +57,14 @@ const AssistantInner = () => {
           <header className="border-ink/5 bg-cream/80 sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <SidebarTrigger />
+              <Link
+                href="/?home=1"
+                title="Back to the home page"
+                className="press ring-ink/10 bg-paper text-ink/80 hover:text-ink inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold ring-1"
+              >
+                <ArrowLeftIcon className="size-4" />
+                <span className="hidden sm:inline">Home</span>
+              </Link>
               <Logo />
             </div>
             <div className="flex items-center gap-2">

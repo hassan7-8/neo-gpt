@@ -29,7 +29,7 @@ const STEPS = [
 const FAQ = [
   ["Is it really free?", "Yes. Guests can chat with a small free allowance, and a free account unlocks more, plus Nano Image."],
   ["Do I need to log in?", "No. You can try the chat right away. Logging in unlocks images and removes the guest limit."],
-  ["Who owns Cheap Mind AI?", "Cheap Mind AI is a website owned and built by MUHAMMAD.HASSAN of the Cheap Mind organization. Its replies are written by third-party AI models."],
+  ["Who owns Cheap Mind AI?", "Cheap Mind AI is a website owned and built by MUHAMMAD.HASSAN of the Cheap Mind organization."],
   ["Is my account safe?", "Login is handled by Supabase. We never store passwords in our code, and you can sign in with Google or X instead of a password."],
 ];
 
@@ -52,9 +52,11 @@ const JSON_LD = {
 };
 
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ home?: string }> }) {
+  const { home } = await searchParams;
   const { configured, user } = await getUser();
-  if (configured && user) redirect("/chat");
+  // Signed-in people go straight to the chat, unless they came here on purpose with the Home button.
+  if (configured && user && !home) redirect("/chat");
 
   return (
     <div className="bg-cream text-ink min-h-screen">
@@ -128,7 +130,7 @@ export default async function Home() {
               </p>
               <p>
                 It is built for students, job seekers and anyone who wants quick help with writing, ideas and learning,
-                in English or Urdu. Its replies come from third-party AI services and can be wrong, so check anything
+                in English or Urdu. Its replies are written by AI and can be wrong, so check anything
                 important. You can read <Link href="/about" className="text-gold-deep font-semibold underline underline-offset-4">who runs the site</Link> or{" "}
                 <Link href="/contact" className="text-gold-deep font-semibold underline underline-offset-4">contact us</Link> at any time.
               </p>
