@@ -6,6 +6,9 @@ export async function updateSession(request: NextRequest) {
   // Login is not configured yet: behave like the app did before auth existed.
   if (!authConfigured) return NextResponse.next({ request });
 
+  // Visitors without a login cookie (most people, and all search engines) need no session work at all.
+  if (!request.cookies.getAll().some((c) => c.name.startsWith("sb-"))) return NextResponse.next({ request });
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(SUPABASE_URL!, SUPABASE_KEY!, {
@@ -29,7 +32,7 @@ export async function updateSession(request: NextRequest) {
   // short deadline and let the page load anyway.
   try {
     await Promise.race([
-      supabase.auth.getUser(),
+      supabase.auth.getClaims(), // checks the login locally when possible, and refreshes it if it expired
       new Promise((resolve) => setTimeout(resolve, 3000)),
     ]);
   } catch {

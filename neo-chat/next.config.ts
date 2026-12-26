@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Logos and icons rarely change: let the browser keep them for a day instead of re-asking on every page.
+        source: "/:file(logo-mark|logo-sm|icon-192|icon-512|og).png",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
         source: "/:path*",
         headers: [
           // Other websites may not put this site inside a frame (stops clone/overlay tricks).

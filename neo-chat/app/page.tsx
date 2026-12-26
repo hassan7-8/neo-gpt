@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero3DLoader } from "@/components/Hero3DLoader";
@@ -12,7 +11,6 @@ import { MainNav } from "@/components/MainNav";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { DemoChat } from "@/components/DemoChat";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { getUser } from "@/lib/supabase/get-user";
 
 const FEATURES = [
   { n: "01", title: "Fast answers", text: "Ask anything and get a clear, concise reply in seconds: writing, ideas, study, plans and code." },
@@ -38,7 +36,6 @@ export const metadata: Metadata = {
   openGraph: { url: "/" },
 };
 
-export const dynamic = "force-dynamic";
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -52,12 +49,8 @@ const JSON_LD = {
 };
 
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ home?: string }> }) {
-  const { home } = await searchParams;
-  const { configured, user } = await getUser();
-  // Signed-in people go straight to the chat, unless they came here on purpose with the Home button.
-  if (configured && user && !home) redirect("/chat");
-
+// Static page: served straight from the CDN. (Signed-in visitors are sent to /chat by the middleware.)
+export default function Home() {
   return (
     <div className="bg-cream text-ink min-h-screen">
       <AdSenseScript />

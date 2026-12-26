@@ -162,9 +162,8 @@ function textResponse(text: string) {
 }
 
 async function handle(req: Request) {
-  const { configured, signedIn, meta } = await getAuth();
+  const [{ configured, signedIn, meta }, { messages }] = await Promise.all([getAuth(), req.json()]);
   const guest = configured && !signedIn;
-  const { messages } = await req.json();
 
   // Nano Image button: the browser sends this header while the button is on.
   const nano = req.headers.get("x-nano-image") === "1";

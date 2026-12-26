@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 // Our logo and icons: other websites may not display them straight from our server.
-const PROTECTED_IMAGES = new Set(["/logo-mark.png", "/icon.png", "/icon-192.png", "/icon-512.png", "/apple-icon.png", "/og.png"]);
+const PROTECTED_IMAGES = new Set(["/logo-mark.png", "/logo-sm.png", "/icon.png", "/icon-192.png", "/icon-512.png", "/apple-icon.png", "/og.png"]);
 
 export async function middleware(request: NextRequest) {
   if (PROTECTED_IMAGES.has(request.nextUrl.pathname)) {
@@ -23,13 +23,25 @@ export async function middleware(request: NextRequest) {
     }
     return NextResponse.next();
   }
+  const { pathname, searchParams } = request.nextUrl;
+  if (pathname === "/") {
+    // The home page itself is static (served from the CDN). Signed-in people go on to the chat,
+    // unless they pressed the Home button on purpose (?home=1).
+    const hasLogin = request.cookies.getAll().some((c) => c.name.startsWith("sb-"));
+    if (hasLogin && !searchParams.has("home")) return NextResponse.redirect(new URL("/chat", request.url));
+    return NextResponse.next();
+  }
   return updateSession(request);
 }
 
 export const config = {
-  // Skip API routes (they check the session themselves), static files and
-  // the Google Search Console verification file.
+  // Only pages that need a login session run the middleware. Public pages (guides, about, privacy...) skip it
+  // completely, so they come straight from the CDN. API routes check the session themselves.
   matcher: [
-    "/(logo-mark|icon|icon-192|icon-512|apple-icon|og)\\.png",
-   "/((?!api|_next/static|_next/image|favicon.ico|google[a-z0-9]+\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)"],
+    "/(logo-mark|logo-sm|icon|icon-192|icon-512|apple-icon|og)\\.png",
+    "/",
+    "/chat",
+    "/auth/:path*",
+    "/profile",
+  ],
 };
