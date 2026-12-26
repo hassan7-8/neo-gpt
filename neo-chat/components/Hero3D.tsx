@@ -20,7 +20,8 @@ export default function Hero3D({ interactive = false }: { interactive?: boolean 
 
     (async () => {
       try {
-        const THREE = await import("three");
+        const { Mesh, TorusGeometry, PointLight, IcosahedronGeometry, WebGLRenderer, Scene, PointsMaterial, Points, PerspectiveCamera, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, Group, Clock, BufferGeometry, BufferAttribute, AmbientLight } = await import("three");
+        const THREE = { Mesh, TorusGeometry, PointLight, IcosahedronGeometry, WebGLRenderer, Scene, PointsMaterial, Points, PerspectiveCamera, MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, Group, Clock, BufferGeometry, BufferAttribute, AmbientLight };
         if (cancelled) return;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
