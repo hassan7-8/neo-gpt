@@ -1,13 +1,15 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { createDataStreamResponse, streamText } from "ai";
+import { createDataStreamResponse, streamText, type DataStreamWriter } from "ai";
 import { TextMarker } from "@/lib/text-mark";
 import { getAuth } from "@/lib/supabase/get-user";
+import { authConfigured } from "@/lib/supabase/config";
 import { guestLimited, GUEST_MESSAGE_LIMIT } from "@/lib/guest-limit";
 import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
 
 // Edge runtime starts faster than a regular serverless function.
 export const runtime = "edge";
-export const maxDuration = 30;
+// Vercel stops a function at this limit. Everything below finishes well before it.
+export const maxDuration = 60;
 
 const pollinations = createOpenAI({
   baseURL: process.env.POLLINATIONS_BASE_URL ?? "https://gen.pollinations.ai/v1",
@@ -148,21 +150,51 @@ function today(): string {
   return `\n\nToday's date is ${new Date().toUTCString().slice(0, 16)} (UTC). Use it for questions about today's date or how long ago something was. You may not know events after your training; say so instead of guessing.`;
 }
 
-function textResponse(text: string) {
-  const usage = { promptTokens: 0, completionTokens: 0 };
-  return createDataStreamResponse({
-    execute: (dataStream) => {
-      dataStream.write(`0:${JSON.stringify(text)}\n`);
-      dataStream.write(
-        `e:${JSON.stringify({ finishReason: "stop", usage, isContinued: false })}\n`,
-      );
-      dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage })}\n`);
-    },
-  });
+const USAGE = { promptTokens: 0, completionTokens: 0 };
+
+/** Writes a whole short reply into the chat stream. */
+function writeText(dataStream: DataStreamWriter, text: string) {
+  dataStream.write(`0:${JSON.stringify(text)}\n`);
+  dataStream.write(`e:${JSON.stringify({ finishReason: "stop", usage: USAGE, isContinued: false })}\n`);
+  dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage: USAGE })}\n`);
 }
 
-async function handle(req: Request) {
-  const [{ configured, signedIn, meta }, { messages }] = await Promise.all([getAuth(), req.json()]);
+function textResponse(text: string) {
+  return createDataStreamResponse({ execute: (dataStream) => writeText(dataStream, text) });
+}
+
+/**
+ * Who is calling? Never waits more than a moment: if the login service is slow we go on, treating a visitor
+ * who has a login cookie as signed in (the image and photo routes check the login again for themselves).
+ */
+async function authWithLimit(req: Request) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const slow = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), 2500);
+  });
+  try {
+    const result = await Promise.race([getAuth(), slow]);
+    if (result) return result;
+    console.error("chat: login check was slow, continuing");
+    const hasLogin = (req.headers.get("cookie") ?? "").includes("sb-");
+    return { configured: authConfigured, signedIn: hasLogin, meta: {} as Record<string, unknown> };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const TOTAL_BUDGET_MS = 52000; // must stay under maxDuration
+
+async function respond(req: Request, dataStream: DataStreamWriter) {
+  const started = Date.now();
+  const [{ configured, signedIn, meta }, body] = await Promise.all([
+    authWithLimit(req),
+    req.json().catch(() => null) as Promise<{ messages?: ChatMessage[] } | null>,
+  ]);
+  const messages = body?.messages;
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return writeText(dataStream, "I could not read that message. Please send it again.");
+  }
   const guest = configured && !signedIn;
 
   // Nano Image button: the browser sends this header while the button is on.
@@ -174,127 +206,135 @@ async function handle(req: Request) {
   const editPaths = (req.headers.get("x-edit-paths") ?? "").split(",").map((u) => u.trim()).filter(Boolean).slice(0, 2);
 
   if (editImages.length > 0 && last?.role === "user") {
-    if (guest) return textResponse("Photo editing is for logged-in users. Please log in or sign up (it's free).");
+    if (guest) return writeText(dataStream, "Photo editing is for logged-in users. Please log in or sign up (it's free).");
     const prompt = messageText(last).trim().slice(0, 500) || "Improve this photo";
-    if (isBlockedPrompt(prompt)) return textResponse(BLOCKED_MESSAGE);
+    if (isBlockedPrompt(prompt)) return writeText(dataStream, BLOCKED_MESSAGE);
     const seed = Math.floor(Math.random() * 1_000_000);
     const esc = (v: string) => encodeURIComponent(v).replace(/\(/g, "%28").replace(/\)/g, "%29");
     const src = `/api/edit?prompt=${esc(prompt)}&image=${esc(editImages.join(","))}&src=${esc(editPaths.join(","))}&seed=${seed}`;
-    return textResponse(`![${prompt.replace(/[[\]\n]/g, " ")}](${src})`);
+    return writeText(dataStream, `![${prompt.replace(/[[\]\n]/g, " ")}](${src})`);
   }
 
   if (nano && last?.role === "user") {
     if (guest) {
-      return textResponse(
-        "Nano Image is for logged-in users. Please log in or sign up (it's free) to create pictures.",
-      );
+      return writeText(dataStream, "Nano Image is for logged-in users. Please log in or sign up (it's free) to create pictures.");
     }
     const prompt = messageText(last).trim().slice(0, 500);
-    if (!prompt) return textResponse("Describe the picture you want, for example: a cat astronaut floating in space.");
-    if (isBlockedPrompt(prompt)) return textResponse(BLOCKED_MESSAGE);
+    if (!prompt) return writeText(dataStream, "Describe the picture you want, for example: a cat astronaut floating in space.");
+    if (isBlockedPrompt(prompt)) return writeText(dataStream, BLOCKED_MESSAGE);
     const seed = Math.floor(Math.random() * 1_000_000);
     const src = `/api/image?prompt=${encodeURIComponent(prompt).replace(/\(/g, "%28").replace(/\)/g, "%29")}&seed=${seed}`;
     const alt = prompt.replace(/[[\]\n]/g, " ");
-    return textResponse(`![${alt}](${src})`);
+    return writeText(dataStream, `![${alt}](${src})`);
   }
 
   if (guest && guestLimited(req)) {
-    return textResponse(
+    return writeText(
+      dataStream,
       `You've used your ${GUEST_MESSAGE_LIMIT} free guest messages for now. Please log in or sign up (it's free) to keep chatting.`,
     );
   }
 
   // Sending only the recent turns keeps the prompt small, which makes replies start faster.
   const recent = messages.slice(-12);
-
   const system = SYSTEM_PROMPT + today() + (ASKS_ABOUT_OWNER.test(messageText(last)) ? OWNER_FACTS : "") + personalise(meta);
-  const usage = { promptTokens: 0, completionTokens: 0 };
 
   // We read each model's answer ourselves so an empty or failed answer is never
   // shown as a blank bubble: the next model is tried, and if all fail the person
   // gets a clear message.
-  return createDataStreamResponse({
-    execute: async (dataStream) => {
-      let sent = false;
-      let lastError = "";
-      let lastStatus: number | undefined;
-      const marker = new TextMarker();
-      const queue = modelOrder(messageText(last));
-      const tried: string[] = [];
-      let discovered = false;
-      let timedOut = false;
-      const started = Date.now();
-      while (queue.length > 0) {
-        // A model that never answers must not freeze the chat until the host kills the request:
-        // give each model a few seconds to start, and stop trying new ones near the deadline.
-        const left = 24000 - (Date.now() - started);
-        if (left < 3000) {
-          timedOut = true;
-          break;
-        }
-        const name = queue.shift() as string;
-        tried.push(name);
-        const controller = new AbortController();
-        let timer = setTimeout(() => controller.abort(), Math.min(tried.length === 1 ? 14000 : 8000, left));
-        let gotFirst = false;
-        try {
-          const result = streamText({
-            model: pollinations.chat(name),
-            system,
-            messages: recent,
-            maxTokens: 900,
-            temperature: 0.3, // lower = fewer invented details
-            maxRetries: 0,
-            abortSignal: controller.signal,
-            onError: ({ error }) => {
-              const e = error as { statusCode?: number; message?: unknown };
-              lastStatus = e?.statusCode ?? lastStatus;
-              lastError = String(e?.message ?? error).toLowerCase();
-              console.error(`chat stream error (${name}):`, error);
-            },
-          });
-          for await (const chunk of result.textStream) {
-            if (!chunk) continue;
-            if (!gotFirst) {
-              gotFirst = true;
-              clearTimeout(timer);
-              timer = setTimeout(() => controller.abort(), 60000); // once it is talking, allow a long answer
-            }
-            sent = true;
-            dataStream.write(`0:${JSON.stringify(marker.push(chunk))}\n`);
-          }
-          if (sent) break;
-          lastError = "empty";
-        } catch (error) {
-          console.error(`chat error (${name}):`, error);
-          lastStatus = (error as { statusCode?: number })?.statusCode ?? lastStatus;
-          lastError = String((error as { message?: unknown })?.message ?? error).toLowerCase();
-          if (!gotFirst && controller.signal.aborted) timedOut = true;
-          if (sent) break; // part of the answer already reached the person
-        } finally {
+  let sent = false;
+  let lastError = "";
+  let lastStatus: number | undefined;
+  const marker = new TextMarker();
+  const queue = modelOrder(messageText(last));
+  const tried: string[] = [];
+  let discovered = false;
+  let timedOut = false;
+  while (queue.length > 0) {
+    // A model that never answers must not freeze the chat until the host kills the request:
+    // give each model a few seconds to start, and stop trying new ones near the deadline.
+    const left = 24000 - (Date.now() - started);
+    if (left < 3000) {
+      timedOut = true;
+      break;
+    }
+    const name = queue.shift() as string;
+    tried.push(name);
+    const controller = new AbortController();
+    let timer = setTimeout(() => controller.abort(), Math.min(tried.length === 1 ? 14000 : 8000, left));
+    let gotFirst = false;
+    try {
+      const result = streamText({
+        model: pollinations.chat(name),
+        system,
+        messages: recent as Parameters<typeof streamText>[0]["messages"],
+        maxTokens: 900,
+        temperature: 0.3, // lower = fewer invented details
+        maxRetries: 0,
+        abortSignal: controller.signal,
+        onError: ({ error }) => {
+          const e = error as { statusCode?: number; message?: unknown };
+          lastStatus = e?.statusCode ?? lastStatus;
+          lastError = String(e?.message ?? error).toLowerCase();
+          console.error(`chat stream error (${name}):`, error);
+        },
+      });
+      for await (const chunk of result.textStream) {
+        if (!chunk) continue;
+        if (!gotFirst) {
+          gotFirst = true;
           clearTimeout(timer);
+          // once it is talking, allow a long answer, but never past our total budget
+          timer = setTimeout(() => controller.abort(), Math.max(5000, Math.min(60000, TOTAL_BUDGET_MS - (Date.now() - started))));
         }
-        if (!sent && queue.length === 0 && !discovered) {
-          discovered = true;
-          queue.push(...(await discoverModels(tried)));
-        }
+        sent = true;
+        dataStream.write(`0:${JSON.stringify(marker.push(chunk))}\n`);
       }
-      if (!sent) {
-        dataStream.write(`0:${JSON.stringify(explainFailure(lastStatus, lastError, timedOut))}\n`);
-      }
-      dataStream.write(`e:${JSON.stringify({ finishReason: "stop", usage, isContinued: false })}\n`);
-      dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage })}\n`);
-    },
-    onError: () => "The AI didn't answer this time. Please send your message again.",
-  });
+      if (sent) break;
+      lastError = "empty";
+    } catch (error) {
+      console.error(`chat error (${name}):`, error);
+      lastStatus = (error as { statusCode?: number })?.statusCode ?? lastStatus;
+      lastError = String((error as { message?: unknown })?.message ?? error).toLowerCase();
+      if (!gotFirst && controller.signal.aborted) timedOut = true;
+      if (sent) break; // part of the answer already reached the person
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!sent && queue.length === 0 && !discovered) {
+      discovered = true;
+      queue.push(...(await discoverModels(tried)));
+    }
+  }
+  if (!sent) {
+    writeText(dataStream, explainFailure(lastStatus, lastError, timedOut));
+    return;
+  }
+  dataStream.write(`e:${JSON.stringify({ finishReason: "stop", usage: USAGE, isContinued: false })}\n`);
+  dataStream.write(`d:${JSON.stringify({ finishReason: "stop", usage: USAGE })}\n`);
 }
 
+/**
+ * The reply stream is opened straight away, before any slow step (login check, reading the message, the AI),
+ * so the host always sees a started response and can never end it with a bare 504 timeout.
+ */
 export async function POST(req: Request) {
   try {
-    return await handle(req);
+    return createDataStreamResponse({
+      execute: async (dataStream) => {
+        // The standard "a reply is starting" frame: it makes the first bytes leave right now.
+        dataStream.write(`f:${JSON.stringify({ messageId: `msg-${Date.now().toString(36)}` })}\n`);
+        try {
+          await respond(req, dataStream);
+        } catch (error) {
+          console.error("chat route crashed:", error);
+          writeText(dataStream, "Something went wrong on our side. Please send your message again in a moment.");
+        }
+      },
+      onError: () => "The AI didn't answer this time. Please send your message again.",
+    });
   } catch (error) {
-    console.error("chat route crashed:", error);
-    // Never leave a blank bubble: always answer with a readable message.
+    console.error("chat route could not start:", error);
     return textResponse("Something went wrong on our side. Please send your message again in a moment.");
   }
 }
