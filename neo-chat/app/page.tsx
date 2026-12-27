@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { GUEST_MESSAGE_LIMIT } from "@/lib/guest-limit";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -24,11 +26,13 @@ const STEPS = [
   ["III", "Receive your answer", "Read the reply, ask a follow-up, or tap Nano Image to turn an idea into art."],
 ];
 
-const FAQ = [
-  ["Is it really free?", "Yes. Guests can chat with a small free allowance, and a free account unlocks more, plus Nano Image."],
-  ["Do I need to log in?", "No. You can try the chat right away. Logging in unlocks images and removes the guest limit."],
-  ["Who owns Cheap Mind AI?", "Cheap Mind AI is a website owned and built by MUHAMMAD.HASSAN of the Cheap Mind organization."],
-  ["Is my account safe?", "Login is handled by Supabase. We never store passwords in our code, and you can sign in with Google or X instead of a password."],
+const L = "text-gold-deep font-semibold underline underline-offset-4";
+const FAQ: [string, ReactNode][] = [
+  ["Is it really free?", <>Yes. Guests get {GUEST_MESSAGE_LIMIT} free chat messages per hour. A free account has no fixed message count set by us and adds Nano Image, photo editing and saved chats. See the full list on the <Link href="/about#free-use" className={L}>free use and limits</Link> section.</>],
+  ["Do I need to log in?", <>No. You can try the chat right away as a guest. Logging in unlocks images and photo editing and removes the guest message limit.</>],
+  ["Who owns Cheap Mind AI?", <>Cheap Mind AI is a website owned and built by MUHAMMAD.HASSAN of the Cheap Mind organization. See <Link href="/about#author" className={L}>About the author</Link> or <Link href="/contact" className={L}>contact us</Link>.</>],
+  ["Is my account safe?", <>Login is handled by Supabase, so we never see or store your password, and you can sign in with Google or X instead. We keep your email and the profile details and saved chats you add, and we do not sell them. Read the <Link href="/privacy#information-we-collect" className={L}>Privacy Policy</Link>, or use the <Link href="/contact#data-requests" className={L}>contact page</Link> for account or data questions, including deletion.</>],
+  ["Are the guides checked?", <>Each guide lists its sources and the date they were last checked, and says it was drafted with AI assistance. Read the <Link href="/about#editorial" className={L}>editorial process</Link>.</>],
 ];
 
 export const metadata: Metadata = {
@@ -163,7 +167,7 @@ export default function Home() {
               {FAQ.map(([q, a]) => (
                 <details key={q} className="bg-paper ring-gold-deep/20 rounded-2xl px-5 py-4 ring-1">
                   <summary className="cursor-pointer text-sm font-semibold">{q}</summary>
-                  <p className="text-ink/70 mt-2 text-sm leading-6">{a}</p>
+                  <div className="text-ink/70 mt-2 text-sm leading-6">{a}</div>
                 </details>
               ))}
             </div>

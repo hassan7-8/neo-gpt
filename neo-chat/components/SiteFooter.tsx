@@ -41,7 +41,7 @@ export function SiteFooter({ dark = false }: { dark?: boolean }) {
             </a>
           </p>
           <p className="mt-2">Owner: MUHAMMAD.HASSAN</p>
-          <p>Organization: Cheap Mind</p>
+          <p>Organization: Cheap Mind organization</p>
         </div>
       </div>
       <div className="border-ink/5 flex flex-wrap items-center justify-between gap-3 border-t py-6 text-xs">
