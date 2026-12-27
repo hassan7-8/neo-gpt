@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function GuidesPage() {
   return (
     <LegalShell title="Guides" ads>
-      <p>Short, practical guides written to help you study, work and use AI tools more wisely.</p>
+      <p>Short, practical guides written to help you study, work and use AI tools more wisely. Each one lists its sources, shows when they were last checked and links to related guides. Read how we write and review them in our <Link href="/about#editorial" className="text-gold-deep font-semibold underline underline-offset-4">editorial process</Link>.</p>
       <ul className="grid gap-4">
         {ARTICLES.map((a) => (
           <li key={a.slug}>

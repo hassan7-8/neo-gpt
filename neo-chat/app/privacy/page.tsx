@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-display mt-10 text-2xl font-semibold">{children}</h2>;
+const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 id={id} className="font-display mt-10 scroll-mt-6 text-2xl font-semibold">{children}</h2>;
 
 export default function PrivacyPage() {
   return (
@@ -19,11 +19,11 @@ export default function PrivacyPage() {
         Mind organization. If you do not agree with this policy, please do not use the website.
       </p>
 
-      <H>Information we collect</H>
+      <H id="information-we-collect">Information we collect</H>
       <ul className="list-disc space-y-2 pl-6">
         <li><b>Account details.</b> If you sign up, we receive your email address and, if you use Google or X to log in, your name and profile picture from that service. Passwords are handled by our login provider, Supabase, and are never visible to us.</li>
         <li><b>Profile and settings.</b> Things you choose to add, such as a display name, photo, AI preferences, theme and sound settings.</li>
-        <li><b>Your messages.</b> What you type into the chat is sent to our AI provider (Pollinations) to create a reply. If you are logged in, chats you save are stored in your account so you can open them again. You can delete saved chats at any time. We cannot control how Pollinations handles text after it receives it, so please read its privacy policy and do not send anything you need to keep private.</li>
+        <li><b>Your messages.</b> What you type into the chat is sent to our AI provider (Pollinations) to create a reply. If you are logged in, chats you save are stored in your account so you can open them again. Saved chats are kept until you delete them or close your account, and are used only to show them back to you. We cannot control how Pollinations handles text after it receives it, so please read its privacy policy and do not send anything you need to keep private.</li>
         <li><b>Guests.</b> If you use the chat without an account, your IP address is held briefly in our server&apos;s memory to count free messages. It is not saved to a database, and guest chats are not saved to an account.</li>
         <li><b>Photos you upload.</b> Photos for editing are stored temporarily to make your edit and are then deleted. Profile pictures stay until you remove them.</li>
         <li><b>Approximate location.</b> To show local weather, your approximate city is worked out from your internet connection by our hosting provider. We do not ask for GPS, and we do not store it.</li>
@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         <li><b>Messages to us.</b> If you email us, we keep your message and address so that we can reply.</li>
       </ul>
 
-      <H>How we use information</H>
+      <H id="how-we-use-information">How we use information</H>
       <ul className="list-disc space-y-2 pl-6">
         <li>To provide the chat, image and photo-editing features and to remember your settings and saved chats.</li>
         <li>To keep the website secure, prevent abuse and fix problems.</li>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         browser settings.
       </p>
 
-      <H>Other services we use</H>
+      <H id="other-services-we-use">Other services we use</H>
       <ul className="list-disc space-y-2 pl-6">
         <li><b>Supabase</b> for login, profile data, saved chats and file storage.</li>
         <li><b>Vercel</b> for hosting.</li>
@@ -95,14 +95,14 @@ export default function PrivacyPage() {
         we will delete it.
       </p>
 
-      <H>Your choices and rights</H>
+      <H id="your-choices-and-rights">Your choices and rights</H>
       <p>
         You can edit your profile, export your data and delete saved chats from your profile page. To delete your
         account or ask what we hold about you, email us. Depending on where you live you may have legal rights to
         access, correct or erase your data, and we will respect them.
       </p>
 
-      <H>Data security and retention</H>
+      <H id="data-security-and-retention">Data security and retention</H>
       <p>
         We use trusted providers and secure connections (HTTPS) to protect your information. No method of transfer or
         storage is perfectly secure, so we cannot guarantee absolute security. We keep account data while your account
@@ -112,10 +112,11 @@ export default function PrivacyPage() {
       <H>Changes to this policy</H>
       <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
 
-      <H>Contact</H>
+      <H id="contact">Contact</H>
       <p>
-        Questions about this policy? Email{" "}
-        <a className="text-gold-deep underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        Questions about this policy, your account or your data (access, correction or deletion)? Email{" "}
+        <a className="text-gold-deep underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or use our{" "}
+        <a className="text-gold-deep underline" href="/contact#data-requests">contact page</a>. We usually reply within a few days.
       </p>
     </LegalShell>
   );

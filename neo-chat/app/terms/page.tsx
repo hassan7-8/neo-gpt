@@ -59,7 +59,7 @@ export default function TermsPage() {
 
       <H>Limits, availability and ending access</H>
       <p>
-        Guests can send a limited number of free messages per hour, and accounts may also have limits. The website may
+        Guests can send a limited number of free messages per hour, and accounts may also have limits. The current limits are listed on our <a href="/about#free-use" className="text-gold-deep underline underline-offset-4">About page</a>. The website may
         be slow, change or be unavailable at times, for example during maintenance or when an outside service we rely
         on has problems. We may suspend or close an account that breaks these terms or abuses the service, and you can
         stop using the service or ask us to delete your account at any time.
