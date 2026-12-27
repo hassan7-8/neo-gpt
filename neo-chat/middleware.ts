@@ -23,23 +23,14 @@ export async function middleware(request: NextRequest) {
     }
     return NextResponse.next();
   }
-  const { pathname, searchParams } = request.nextUrl;
-  if (pathname === "/") {
-    // The home page itself is static (served from the CDN). Signed-in people go on to the chat,
-    // unless they pressed the Home button on purpose (?home=1).
-    const hasLogin = request.cookies.getAll().some((c) => c.name.startsWith("sb-"));
-    if (hasLogin && !searchParams.has("home")) return NextResponse.redirect(new URL("/chat", request.url));
-    return NextResponse.next();
-  }
   return updateSession(request);
 }
 
 export const config = {
-  // Only pages that need a login session run the middleware. Public pages (guides, about, privacy...) skip it
-  // completely, so they come straight from the CDN. API routes check the session themselves.
+  // Only pages that need a login session run the middleware. The home page (/) and public pages (guides, about,
+  // privacy...) skip it completely, so they come straight from the CDN and never redirect. API routes check the session themselves.
   matcher: [
     "/(logo-mark|logo-sm|icon|icon-192|icon-512|apple-icon|og)\\.png",
-    "/",
     "/chat",
     "/auth/:path*",
     "/profile",

@@ -58,7 +58,7 @@ const AssistantInner = () => {
             <div className="flex items-center gap-3">
               <SidebarTrigger />
               <Link
-                href="/?home=1"
+                href="/"
                 title="Back to the home page"
                 className="press ring-ink/10 bg-paper text-ink/80 hover:text-ink inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold ring-1"
               >
