@@ -12,7 +12,7 @@ const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="28 December 2026">
+    <LegalShell title="Privacy Policy" updated="28 December 2026" ads>
       <p>
         This policy explains what information Cheap Mind AI (&quot;we&quot;, &quot;us&quot;) handles when you use
         https://dark-synapse.vercel.app and how we protect it. Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap
