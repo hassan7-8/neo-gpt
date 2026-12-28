@@ -12,7 +12,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function TermsPage() {
   return (
-    <LegalShell title="Terms of Use" updated="24 December 2026">
+    <LegalShell title="Terms of Use" updated="24 December 2026" ads>
       <p>
         By using Cheap Mind AI you agree to these terms. If you do not agree, please do not use the website.
         Cheap Mind AI is owned by MUHAMMAD.HASSAN of the Cheap Mind organization.

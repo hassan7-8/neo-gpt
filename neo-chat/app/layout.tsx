@@ -10,6 +10,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dark-synapse.verce
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Lets Google AdSense confirm site ownership (same publisher ID as ads.txt).
+  other: { "google-adsense-account": "ca-pub-8621118119905256" },
   title: {
     default: "Cheap Mind AI: Free AI Chat, Image Generator & Photo Editor",
     template: "%s | Cheap Mind AI",

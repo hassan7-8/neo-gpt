@@ -13,7 +13,7 @@ const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-d
 
 export default function DisclaimerPage() {
   return (
-    <LegalShell title="Disclaimer" updated="22 December 2026">
+    <LegalShell title="Disclaimer" updated="22 December 2026" ads>
       <p>
         The information on Cheap Mind AI, including our guides and the answers and pictures made by the AI, is
         provided for general information only. Please read these limits before you rely on anything here.

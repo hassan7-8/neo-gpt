@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ShareButton } from "@/components/ShareButton";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { MainNav } from "@/components/MainNav";
 import { SEO_PAGES, pageBySlug } from "@/lib/seo-pages";
 import { GUEST_MESSAGE_LIMIT } from "@/lib/guest-limit";
@@ -40,6 +41,7 @@ export default async function SeoPage({ params }: { params: Promise<{ slug: stri
   return (
     <div className="bg-cream text-ink min-h-screen px-5 sm:px-8">
       <div className="mx-auto max-w-3xl">
+        <AdSenseScript />
         <header className="flex items-center justify-between py-6">
           <Logo />
           <Link href="/chat" className="press lift bg-mint text-ink ring-gold-deep/30 rounded-xl px-4 py-2 text-sm font-semibold ring-1">
