@@ -1,6 +1,7 @@
 import {
   GEMINI_OPENAI_BASE,
   cloudflareAccountId,
+  cloudflareChatModel,
   cloudflareConfigured,
   cloudflareToken,
   geminiChatModels,
@@ -21,16 +22,44 @@ async function probe(url: string, init?: RequestInit) {
   }
 }
 
+/** A tiny real chat request, so the page shows whether answers truly work, plus the provider's own reason if not. */
+async function tryChat(base: string, key: string, model: string) {
+  try {
+    const res = await fetch(`${base}/chat/completions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model, max_tokens: 8, messages: [{ role: "user", content: "Say hi" }] }),
+      signal: AbortSignal.timeout(9000),
+    });
+    const text = await res.text().catch(() => "");
+    let reason = "";
+    if (!res.ok) {
+      try {
+        const j = JSON.parse(text) as unknown;
+        const first = Array.isArray(j) ? j[0] : j;
+        reason = String((first as { error?: { message?: string } })?.error?.message ?? text).slice(0, 220);
+      } catch {
+        reason = text.slice(0, 220);
+      }
+    }
+    return { ok: res.ok, status: res.status, model, ...(reason ? { reason } : {}) };
+  } catch (e) {
+    return { ok: false, status: 0, model, reason: String((e as Error)?.message ?? e).slice(0, 120) };
+  }
+}
+
 async function backups() {
   const out: Record<string, unknown> = {
     gemini: { keySet: geminiConfigured() },
     cloudflare: { tokenSet: cloudflareConfigured() },
   };
   if (geminiConfigured()) {
+    const [first, second] = geminiChatModels();
+    const test = await tryChat(GEMINI_OPENAI_BASE, geminiKey(), first);
     out.gemini = {
       keySet: true,
-      chat: await probe(`${GEMINI_OPENAI_BASE}/models`, { headers: { Authorization: `Bearer ${geminiKey()}` } }),
-      chatModels: geminiChatModels(),
+      answerTest: test,
+      ...(!test.ok && second ? { secondModelTest: await tryChat(GEMINI_OPENAI_BASE, geminiKey(), second) } : {}),
       imageModels: geminiImageModels(),
     };
   }
@@ -42,7 +71,9 @@ async function backups() {
         headers: { Authorization: `Bearer ${cloudflareToken()}` },
       }),
       accountFound: Boolean(accountId),
-      note: accountId ? undefined : "Set CLOUDFLARE_ACCOUNT_ID in Vercel (Cloudflare dashboard > Workers AI shows it).",
+      ...(accountId
+        ? { answerTest: await tryChat(`${process.env.CLOUDFLARE_API_BASE ?? "https://api.cloudflare.com/client/v4"}/accounts/${accountId}/ai/v1`, cloudflareToken(), cloudflareChatModel()) }
+        : { note: "Set CLOUDFLARE_ACCOUNT_ID in Vercel (Cloudflare dashboard > Workers AI shows it)." }),
     };
   }
   return out;
@@ -54,11 +85,15 @@ export async function GET() {
   const models = await probe("https://gen.pollinations.ai/v1/models", { headers: auth });
   const chat: Record<string, unknown> = {};
   for (const model of ["openai-fast", "openai", "mistral"]) {
-    chat[model] = await probe("https://gen.pollinations.ai/v1/chat/completions", {
+    const r = await fetch("https://gen.pollinations.ai/v1/chat/completions", {
       method: "POST",
       headers: { ...auth, "Content-Type": "application/json" },
-      body: JSON.stringify({ model, max_tokens: 5, messages: [{ role: "user", content: "Say hi" }] }),
-    });
+      body: JSON.stringify({ model, max_tokens: 20, messages: [{ role: "user", content: "Say hi" }] }),
+      signal: AbortSignal.timeout(8000),
+    }).catch(() => null);
+    const body = r ? await r.text().catch(() => "") : "";
+    const outOfBalance = /paid balance|top[- ]?up/i.test(body);
+    chat[model] = { ok: Boolean(r?.ok) && !outOfBalance, status: r?.status ?? 0, ...(outOfBalance ? { problem: "Pollinations says the paid balance is empty. Chat uses the backups until you top up." } : {}) };
   }
   return Response.json(
     {

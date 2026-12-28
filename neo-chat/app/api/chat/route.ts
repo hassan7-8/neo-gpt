@@ -189,6 +189,14 @@ function today(): string {
 
 const USAGE = { promptTokens: 0, completionTokens: 0 };
 
+// Some providers send their own error notice as if it were an answer (status 200), for example
+// "This model uses the paid balance only ... Top up". That must never reach the visitor:
+// it is treated as a failure so the next provider is tried.
+const PROVIDER_NOTICE = /paid balance|enter\.pollinations\.ai|insufficient (balance|credit|funds)|top[- ]?up[^.]{0,40}balance|balance[^.]{0,60}top[- ]?up/i;
+
+// When Pollinations says it is out of balance, skip it for a few minutes so visitors do not wait for it.
+let pollinationsPausedUntil = 0;
+
 /** Writes a whole short reply into the chat stream. */
 function writeText(dataStream: DataStreamWriter, text: string) {
   dataStream.write(`0:${JSON.stringify(text)}\n`);
@@ -296,6 +304,8 @@ async function respond(req: Request, dataStream: DataStreamWriter) {
       break;
     }
     const name = queue.shift() as string;
+    // A paused provider is skipped while other models are left to try.
+    if (name.startsWith("p:") && Date.now() < pollinationsPausedUntil && queue.some((q) => !q.startsWith("p:"))) continue;
     tried.push(name);
     const model = await modelFor(name);
     if (!model) continue; // that provider is not set up
@@ -318,6 +328,14 @@ async function respond(req: Request, dataStream: DataStreamWriter) {
           console.error(`chat stream error (${name}):`, error);
         },
       });
+      // The first few words are held back for a moment so an error notice is never shown as an answer.
+      const isPollinations = name.startsWith("p:");
+      let held = "";
+      let released = false;
+      const release = (text: string) => {
+        sent = true;
+        dataStream.write(`0:${JSON.stringify(marker.push(text))}\n`);
+      };
       for await (const chunk of result.textStream) {
         if (!chunk) continue;
         if (!gotFirst) {
@@ -326,8 +344,32 @@ async function respond(req: Request, dataStream: DataStreamWriter) {
           // once it is talking, allow a long answer, but never past our total budget
           timer = setTimeout(() => controller.abort(), Math.max(5000, Math.min(60000, TOTAL_BUDGET_MS - (Date.now() - started))));
         }
-        sent = true;
-        dataStream.write(`0:${JSON.stringify(marker.push(chunk))}\n`);
+        if (released) {
+          release(chunk);
+          continue;
+        }
+        held += chunk;
+        if (isPollinations && PROVIDER_NOTICE.test(held)) {
+          controller.abort();
+          break; // it is a notice, not an answer
+        }
+        if (held.length >= 80) {
+          released = true;
+          release(held);
+          held = "";
+        }
+      }
+      if (!released && held) {
+        if (isPollinations && PROVIDER_NOTICE.test(held)) {
+          lastError = "provider notice";
+          lastStatus = 402;
+          pollinationsPausedUntil = Date.now() + 5 * 60 * 1000;
+          console.error(`chat (${name}) returned a provider notice instead of an answer`);
+          gotFirst = false;
+          continue;
+        }
+        released = true;
+        release(held);
       }
       if (sent) break;
       lastError = "empty";
