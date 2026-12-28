@@ -8,7 +8,7 @@ import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
 import {
   GEMINI_OPENAI_BASE,
   cloudflareChatBase,
-  cloudflareChatModel,
+  cloudflareChatModels,
   cloudflareConfigured,
   cloudflareToken,
   geminiChatModels,
@@ -117,12 +117,14 @@ function modelOrder(lastUserText: string): string[] {
   const hard = lastUserText.length > 180 || HARD_QUESTION.test(lastUserText);
   const [first, second] = hard ? ["openai", "openai-fast"] : ["openai-fast", "openai"];
   const gemini = geminiConfigured() ? geminiChatModels() : [];
+  const cloudflare = cloudflareConfigured() ? cloudflareChatModels() : [];
   return [
     `p:${first}`,
     ...(gemini[0] ? [`g:${gemini[0]}`] : []),
-    ...(cloudflareConfigured() ? [`c:${cloudflareChatModel()}`] : []),
+    ...(cloudflare[0] ? [`c:${cloudflare[0]}`] : []),
     `p:${second}`,
     ...(gemini[1] ? [`g:${gemini[1]}`] : []),
+    ...(cloudflare[1] ? [`c:${cloudflare[1]}`] : []),
     "p:mistral",
   ];
 }
