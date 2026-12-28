@@ -163,14 +163,14 @@ export default function Home() {
 
           <Reveal delay={80}><section aria-labelledby="faq" className="mx-auto max-w-2xl py-14">
             <h2 id="faq" className="font-display text-center text-4xl font-semibold">Questions</h2>
-            <div className="mt-8 space-y-3">
+            <dl className="mt-8 space-y-3">
               {FAQ.map(([q, a]) => (
-                <details key={q} className="bg-paper ring-gold-deep/20 rounded-2xl px-5 py-4 ring-1">
-                  <summary className="cursor-pointer text-sm font-semibold">{q}</summary>
-                  <div className="text-ink/70 mt-2 text-sm leading-6">{a}</div>
-                </details>
+                <div key={q} className="bg-paper ring-gold-deep/20 rounded-2xl px-5 py-4 ring-1">
+                  <dt className="text-sm font-semibold">{q}</dt>
+                  <dd className="text-ink/70 mt-2 text-sm leading-6">{a}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </section></Reveal>
         </main>
 

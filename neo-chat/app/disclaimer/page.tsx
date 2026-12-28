@@ -52,7 +52,7 @@ export default function DisclaimerPage() {
       <H>Advertising</H>
       <p>
         The website may display advertisements, including ads served by Google AdSense, to help cover its costs. Ads
-        are clearly separate from our content, and they do not change the AI&apos;s answers. We do not encourage anyone
+        are served by Google, are not written by us, and do not change the AI&apos;s answers. They should be labelled as advertising by Google; if an ad ever looks like part of our content or navigation, please tell us.  We do not encourage anyone
         to click on ads. Companies that advertise are responsible for their own products and claims.
       </p>
 
@@ -64,8 +64,8 @@ export default function DisclaimerPage() {
 
       <H>Copyright</H>
       <p>
-        The text, design, logo and code of Cheap Mind AI belong to its owner and may not be copied without written
-        permission. If you believe something on this website infringes your copyright, email us at{" "}
+        The name, logo, design and written content of Cheap Mind AI belong to its owner and may not be copied without written
+        permission. Open-source software and third-party services used to run the site stay under their own licences. If you believe something on this website infringes your copyright, email us at{" "}
         <a className="text-gold-deep underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the web address and
         details, and we will review it promptly.
       </p>

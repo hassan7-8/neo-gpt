@@ -46,7 +46,7 @@ export default function TermsPage() {
       <H>Your content</H>
       <p>
         You keep the rights to what you write and upload. You give us permission to process it only to run the service
-        for you, for example by sending it to our AI provider to create a reply or an edit. You are responsible for
+        for you, for example by sending it to our AI providers (Pollinations and, as backups, Google Gemini or Cloudflare Workers AI) to create a reply or an edit. You are responsible for
         having the right to use any photo you upload. Pictures made by AI may have limits on commercial use, so
         review the rules that apply before you publish or sell them.
       </p>
@@ -76,8 +76,7 @@ export default function TermsPage() {
 
       <H>Our property</H>
       <p>
-        The Cheap Mind AI name, logo, design, text and code belong to the owner and are protected. You may not copy or
-        reuse them without written permission.
+        The Cheap Mind AI name, logo, design and written content belong to the owner and are protected. The website is built with open-source software and third-party services that remain under their own licences and terms, and the AI models and the pictures they produce are subject to their providers&apos; terms. You may not copy or reuse the owner&apos;s material without written permission.
       </p>
 
       <H>Advertising and links</H>
