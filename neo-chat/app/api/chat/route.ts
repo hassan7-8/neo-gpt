@@ -1,10 +1,20 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { createDataStreamResponse, streamText, type DataStreamWriter } from "ai";
+import { createDataStreamResponse, streamText, type DataStreamWriter, type LanguageModel } from "ai";
 import { TextMarker } from "@/lib/text-mark";
 import { getAuth } from "@/lib/supabase/get-user";
 import { authConfigured } from "@/lib/supabase/config";
 import { guestLimited, GUEST_MESSAGE_LIMIT } from "@/lib/guest-limit";
 import { isBlockedPrompt, BLOCKED_MESSAGE } from "@/lib/content-safety";
+import {
+  GEMINI_OPENAI_BASE,
+  cloudflareChatBase,
+  cloudflareChatModel,
+  cloudflareConfigured,
+  cloudflareToken,
+  geminiChatModels,
+  geminiConfigured,
+  geminiKey,
+} from "@/lib/providers";
 
 // Edge runtime starts faster than a regular serverless function.
 export const runtime = "edge";
@@ -90,17 +100,44 @@ async function discoverModels(tried: string[]): Promise<string[]> {
     const list = Array.isArray(json) ? json : (json.data ?? []);
     return list
       .map((m) => m.id ?? "")
-      .filter((id) => id && !tried.includes(id) && !/image|flux|kontext|nano|video|audio|tts|whisper|embed|turbo-img|seedream/i.test(id))
-      .slice(0, 2);
+      .filter((id) => id && !tried.includes(`p:${id}`) && !/image|flux|kontext|nano|video|audio|tts|whisper|embed|turbo-img|seedream/i.test(id))
+      .slice(0, 2)
+      .map((id) => `p:${id}`);
   } catch {
     return [];
   }
 }
 
+/**
+ * Which models to try, in order. "p:" = Pollinations (always first), "g:" = Gemini, "c:" = Cloudflare.
+ * The backups sit right after Pollinations' first model, so if Pollinations is down the visitor
+ * waits for one model, not three. They are skipped when their keys are not set.
+ */
 function modelOrder(lastUserText: string): string[] {
   const hard = lastUserText.length > 180 || HARD_QUESTION.test(lastUserText);
-  // If the first model fails or answers with nothing, the next one is tried.
-  return hard ? ["openai", "openai-fast", "mistral"] : ["openai-fast", "openai", "mistral"];
+  const [first, second] = hard ? ["openai", "openai-fast"] : ["openai-fast", "openai"];
+  const gemini = geminiConfigured() ? geminiChatModels() : [];
+  return [
+    `p:${first}`,
+    ...(gemini[0] ? [`g:${gemini[0]}`] : []),
+    ...(cloudflareConfigured() ? [`c:${cloudflareChatModel()}`] : []),
+    `p:${second}`,
+    ...(gemini[1] ? [`g:${gemini[1]}`] : []),
+    "p:mistral",
+  ];
+}
+
+/** Turns "p:openai-fast" into a model we can call; null means that provider is not usable right now. */
+async function modelFor(id: string): Promise<LanguageModel | null> {
+  const name = id.slice(2);
+  if (id.startsWith("g:")) {
+    return createOpenAI({ baseURL: GEMINI_OPENAI_BASE, apiKey: geminiKey(), compatibility: "compatible" }).chat(name);
+  }
+  if (id.startsWith("c:")) {
+    const baseURL = await cloudflareChatBase();
+    return baseURL ? createOpenAI({ baseURL, apiKey: cloudflareToken(), compatibility: "compatible" }).chat(name) : null;
+  }
+  return pollinations.chat(name);
 }
 
 const TONES: Record<string, string> = {
@@ -253,19 +290,21 @@ async function respond(req: Request, dataStream: DataStreamWriter) {
   while (queue.length > 0) {
     // A model that never answers must not freeze the chat until the host kills the request:
     // give each model a few seconds to start, and stop trying new ones near the deadline.
-    const left = 24000 - (Date.now() - started);
+    const left = 32000 - (Date.now() - started);
     if (left < 3000) {
       timedOut = true;
       break;
     }
     const name = queue.shift() as string;
     tried.push(name);
+    const model = await modelFor(name);
+    if (!model) continue; // that provider is not set up
     const controller = new AbortController();
-    let timer = setTimeout(() => controller.abort(), Math.min(tried.length === 1 ? 14000 : 8000, left));
+    let timer = setTimeout(() => controller.abort(), Math.min(tried.length === 1 ? 12000 : 8000, left));
     let gotFirst = false;
     try {
       const result = streamText({
-        model: pollinations.chat(name),
+        model,
         system,
         messages: recent as Parameters<typeof streamText>[0]["messages"],
         maxTokens: 900,
