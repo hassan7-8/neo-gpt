@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <LegalShell title="Contact us">
+    <LegalShell title="Contact us" ads>
       <p>We read every message. Write to us about help with your account, feedback, a problem on the website, business questions, or a request about your data.</p>
       <p className="bg-paper ring-gold-deep/20 rounded-2xl p-6 ring-1">
         <span className="text-ink/60 block text-xs font-semibold uppercase tracking-widest">Email</span>
