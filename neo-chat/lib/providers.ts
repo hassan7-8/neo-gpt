@@ -28,8 +28,12 @@ export function geminiImageModels(): string[] {
   const set = (process.env.GEMINI_IMAGE_MODEL ?? "").trim();
   return set ? [set] : ["gemini-3.1-flash-image", "gemini-2.5-flash-image"];
 }
-export const cloudflareChatModel = () =>
-  (process.env.CLOUDFLARE_CHAT_MODEL ?? "").trim() || "@cf/meta/llama-3.1-8b-instruct";
+// Cloudflare retires models regularly (llama-3.1-8b-instruct stopped working on 2026-05-30), so two current ones are listed.
+// Change them in Vercel with CLOUDFLARE_CHAT_MODEL (one model id) when Cloudflare retires these too.
+export function cloudflareChatModels(): string[] {
+  const set = (process.env.CLOUDFLARE_CHAT_MODEL ?? "").trim();
+  return set ? [set] : ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/google/gemma-4-26b-a4b-it"];
+}
 export const cloudflareImageModel = () =>
   (process.env.CLOUDFLARE_IMAGE_MODEL ?? "").trim() || "@cf/black-forest-labs/flux-1-schnell";
 

@@ -1,7 +1,7 @@
 import {
   GEMINI_OPENAI_BASE,
   cloudflareAccountId,
-  cloudflareChatModel,
+  cloudflareChatModels,
   cloudflareConfigured,
   cloudflareToken,
   geminiChatModels,
@@ -72,7 +72,12 @@ async function backups() {
       }),
       accountFound: Boolean(accountId),
       ...(accountId
-        ? { answerTest: await tryChat(`${process.env.CLOUDFLARE_API_BASE ?? "https://api.cloudflare.com/client/v4"}/accounts/${accountId}/ai/v1`, cloudflareToken(), cloudflareChatModel()) }
+        ? await (async () => {
+            const base = `${process.env.CLOUDFLARE_API_BASE ?? "https://api.cloudflare.com/client/v4"}/accounts/${accountId}/ai/v1`;
+            const [first, second] = cloudflareChatModels();
+            const test = await tryChat(base, cloudflareToken(), first);
+            return { answerTest: test, ...(!test.ok && second ? { secondModelTest: await tryChat(base, cloudflareToken(), second) } : {}) };
+          })()
         : { note: "Set CLOUDFLARE_ACCOUNT_ID in Vercel (Cloudflare dashboard > Workers AI shows it)." }),
     };
   }
